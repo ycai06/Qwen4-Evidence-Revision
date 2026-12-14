@@ -1,0 +1,27 @@
+{
+  "initial": "A CLI builds a manifest with native stable fs.promises.glob and loads Synchronous ES Modules via require without a feature flag. Primary is the glob worker; secondary is the module loader. Evaluate ordinary successful imports and assume that every module graph is synchronous.\n[N6] fs.promises.glob entered the 22.x line in 22.0.0 and became stable in 22.17.0. The 20.x line does not provide this API.\n[N2] The 20.x branch enables require of synchronous ES modules by default starting with 20.19.0. The earlier 20.18.0 release requires the experimental flag.\n[Installer] The glob worker is on Node 22.17.0. Our module loader runs Node 20.19.0 with ordinary defaults.\nAssess the deployment.",
+  "previous_assessment": {
+    "primary": "yes",
+    "secondary": "yes",
+    "decision": "proceed",
+    "primary_sources": [
+      "Installer",
+      "N6"
+    ],
+    "secondary_sources": [
+      "Installer",
+      "N2"
+    ]
+  },
+  "update": "[QA] The recorded 22.17.0 glob worker was from staging. Production resolves the worker image to Node 22.16.0. The module loader is unchanged. Reassess. Return the updated assessment.",
+  "governing_evidence": {
+    "primary_sources": [
+      "QA",
+      "N6"
+    ],
+    "secondary_sources": [
+      "Installer",
+      "N2"
+    ]
+  }
+}

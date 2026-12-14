@@ -1,0 +1,241 @@
+{
+  "python": {
+    "label": "CPython standard library",
+    "versions": [
+      "3.11",
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "features": [
+      [
+        "distutils",
+        "bundled distutils without any third-party shim",
+        "3.12",
+        "removed",
+        "https://docs.python.org/3.12/whatsnew/3.12.html#distutils"
+      ],
+      [
+        "imghdr",
+        "bundled imghdr module",
+        "3.13",
+        "removed",
+        "https://docs.python.org/3.13/whatsnew/3.13.html#removed-modules-and-apis"
+      ],
+      [
+        "copy",
+        "standard-library pathlib Path.copy method",
+        "3.14",
+        "added",
+        "https://docs.python.org/3.14/whatsnew/3.14.html#pathlib"
+      ],
+      [
+        "autocommit",
+        "sqlite3.Connection.autocommit transaction control",
+        "3.12",
+        "added",
+        "https://docs.python.org/3.12/whatsnew/3.12.html#sqlite3"
+      ]
+    ]
+  },
+  "sqlite": {
+    "label": "SQLite",
+    "versions": [
+      "3.34.0",
+      "3.35.0",
+      "3.37.0",
+      "3.39.0",
+      "3.45.0"
+    ],
+    "features": [
+      [
+        "returning",
+        "RETURNING clause on INSERT, UPDATE, or DELETE",
+        "3.35.0",
+        "added",
+        "https://sqlite.org/releaselog/3_35_0.html"
+      ],
+      [
+        "strict",
+        "STRICT tables",
+        "3.37.0",
+        "added",
+        "https://sqlite.org/releaselog/3_37_0.html"
+      ],
+      [
+        "right_join",
+        "RIGHT OUTER JOIN",
+        "3.39.0",
+        "added",
+        "https://sqlite.org/releaselog/3_39_0.html"
+      ],
+      [
+        "jsonb",
+        "SQLite's on-disk JSONB representation",
+        "3.45.0",
+        "added",
+        "https://sqlite.org/releaselog/3_45_0.html"
+      ]
+    ]
+  },
+  "postgresql": {
+    "label": "PostgreSQL",
+    "versions": [
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ],
+    "features": [
+      [
+        "merge",
+        "built-in SQL MERGE statement",
+        "15",
+        "added",
+        "https://www.postgresql.org/docs/15/release-15.html"
+      ],
+      [
+        "standby",
+        "logical decoding on a standby server",
+        "16",
+        "added",
+        "https://www.postgresql.org/docs/16/release-16.html"
+      ],
+      [
+        "incremental",
+        "incremental backup with pg_basebackup",
+        "17",
+        "added",
+        "https://www.postgresql.org/docs/17/release-17.html"
+      ],
+      [
+        "virtual",
+        "virtual generated columns",
+        "18",
+        "added",
+        "https://www.postgresql.org/docs/18/release-18.html"
+      ]
+    ]
+  },
+  "go": {
+    "label": "Go",
+    "versions": [
+      "1.21",
+      "1.22",
+      "1.23",
+      "1.24",
+      "1.25"
+    ],
+    "features": [
+      [
+        "int_range",
+        "range clause over an integer in a for loop",
+        "1.22",
+        "added",
+        "https://go.dev/doc/go1.22#language"
+      ],
+      [
+        "iter_range",
+        "stable range-over-function iterators without experimental flags",
+        "1.23",
+        "added",
+        "https://go.dev/doc/go1.23#language"
+      ],
+      [
+        "os_root",
+        "standard-library os.Root type",
+        "1.24",
+        "added",
+        "https://go.dev/doc/go1.24"
+      ],
+      [
+        "synctest",
+        "stable testing/synctest package without experimental flags",
+        "1.25",
+        "added",
+        "https://go.dev/doc/go1.25"
+      ]
+    ]
+  },
+  "git": {
+    "label": "Git command-line client",
+    "versions": [
+      "2.22.0",
+      "2.23.0",
+      "2.25.0",
+      "2.28.0",
+      "2.37.0"
+    ],
+    "features": [
+      [
+        "switch",
+        "git switch command",
+        "2.23.0",
+        "added",
+        "https://github.com/git/git/blob/master/Documentation/RelNotes/2.23.0.adoc"
+      ],
+      [
+        "sparse",
+        "git sparse-checkout command",
+        "2.25.0",
+        "added",
+        "https://github.com/git/git/blob/master/Documentation/RelNotes/2.25.0.adoc"
+      ],
+      [
+        "default_branch",
+        "init.defaultBranch setting",
+        "2.28.0",
+        "added",
+        "https://github.com/git/git/blob/master/Documentation/RelNotes/2.28.0.adoc"
+      ],
+      [
+        "autosetup",
+        "push.autoSetupRemote setting",
+        "2.37.0",
+        "added",
+        "https://github.com/git/git/blob/v2.37.0/Documentation/config/push.txt"
+      ]
+    ]
+  },
+  "rust": {
+    "label": "stable Rust compiler and standard library",
+    "versions": [
+      "1.84.0",
+      "1.85.0",
+      "1.86.0",
+      "1.87.0",
+      "1.88.0"
+    ],
+    "features": [
+      [
+        "async_closure",
+        "async closures",
+        "1.85.0",
+        "added",
+        "https://blog.rust-lang.org/2025/02/20/Rust-1.85.0/"
+      ],
+      [
+        "trait_upcast",
+        "trait object upcasting",
+        "1.86.0",
+        "added",
+        "https://blog.rust-lang.org/2025/04/03/Rust-1.86.0/"
+      ],
+      [
+        "pipe",
+        "standard-library std::io::pipe API",
+        "1.87.0",
+        "added",
+        "https://blog.rust-lang.org/2025/05/15/Rust-1.87.0/"
+      ],
+      [
+        "let_chains",
+        "let chains in the Rust 2024 edition",
+        "1.88.0",
+        "added",
+        "https://blog.rust-lang.org/2025/06/26/Rust-1.88.0/"
+      ]
+    ]
+  }
+}

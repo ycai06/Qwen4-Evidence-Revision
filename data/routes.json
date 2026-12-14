@@ -1,0 +1,101 @@
+[
+  {
+    "id": "node-bundler",
+    "title": "Choose a production bundler workflow",
+    "requirements": {
+      "native_glob": "Runtime worker must offer stable fs.promises.glob.",
+      "sync_import": "Runtime worker must support require(esm) without a flag for this synchronous module graph.",
+      "helper": "The existing portable dependency must be allowed by the active package policy."
+    },
+    "sources": [
+      ["The Node 22 line stabilizes fs.promises.glob in 22.17.0.", "https://nodejs.org/download/release/v22.17.0/docs/api/fs.html#fspromisesglobpattern-options"],
+      ["From Node 22.12.0, require(esm) is enabled by default for synchronous graphs.", "https://nodejs.org/en/blog/release/v22.12.0/"]
+    ],
+    "routes": [
+      {"name":"native","cost":1,"requires":["native_glob","sync_import"]},
+      {"name":"package","cost":3,"requires":["helper","sync_import"]},
+      {"name":"prebuilt","cost":7,"requires":["helper"]}
+    ],
+    "initial": "Production is pinned to 22.17.0. Package policy permits the portable dependency.",
+    "initial_states": ["yes","yes","yes"],
+    "updates": [
+      ["downgrade", "The effective production pin is 22.16.0. Package policy is unchanged.", ["no","yes","yes"]],
+      ["ambiguous", "Production could be on 22.11.0 or 22.17.0. Package policy is still unchanged.", ["unknown","unknown","yes"]],
+      ["policy-only", "The package is now prohibited. Production remains on 22.17.0.", ["yes","yes","no"]]
+    ]
+  },
+  {
+    "id": "django-generated",
+    "title": "Choose a field storage route",
+    "requirements": {
+      "stored": "Django must support db_persist=True for GeneratedField on the actual backend.",
+      "virtual": "Django must support db_persist=False for GeneratedField on the actual backend.",
+      "manual": "The deployment owner has approved computing the field in application code."
+    },
+    "sources": [
+      ["Django 5.0 introduces GeneratedField. For this Django release family PostgreSQL supports stored generated fields and Oracle supports virtual fields. Treat those as the backend restrictions.", "https://docs.djangoproject.com/en/5.2/ref/models/fields/#generatedfield"]
+    ],
+    "routes": [
+      {"name":"stored","cost":1,"requires":["stored"]},
+      {"name":"virtual","cost":3,"requires":["virtual"]},
+      {"name":"application","cost":5,"requires":["manual"]}
+    ],
+    "initial": "The app is Django 5.2 on PostgreSQL. The deployment owner has signed off on application-side computation.",
+    "initial_states": ["yes","no","yes"],
+    "updates": [
+      ["backend", "The target is actually Oracle. Django remains 5.2 and application-side approval stands.", ["no","yes","yes"]],
+      ["unknown-backend", "The production backend is either Oracle or PostgreSQL, with the exact choice pending. The owner approval stands.", ["unknown","unknown","yes"]],
+      ["older", "Production is frozen on Django 4.2 and the application-side implementation approval has been revoked. Backend stays PostgreSQL.", ["no","no","no"]]
+    ]
+  },
+  {
+    "id": "ts-typechecking",
+    "title": "Choose a TypeScript cleanup implementation",
+    "requirements": {
+      "dispose": "TypeScript must compile using declarations under the documented target and library settings.",
+      "satisfies": "TypeScript must provide the satisfies operator.",
+      "shim": "The project owner must allow the checked-in manual disposer shim."
+    },
+    "sources": [
+      ["TypeScript 4.9 introduces satisfies.", "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"],
+      ["TypeScript 5.2 introduces using declarations. This project's documented downlevel configuration requires target ES2022 or lower and esnext or esnext.disposable in lib.", "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html"]
+    ],
+    "routes": [
+      {"name":"native","cost":1,"requires":["dispose","satisfies"]},
+      {"name":"checked-shim","cost":3,"requires":["satisfies","shim"]},
+      {"name":"legacy-shim","cost":5,"requires":["shim"]}
+    ],
+    "initial": "The build uses TypeScript 5.2, target ES2022 and lib esnext.disposable. The owner has approved the shim.",
+    "initial_states": ["yes","yes","yes"],
+    "updates": [
+      ["library", "The actual lib entry is es2022 only. The version, target, and shim approval are unchanged.", ["no","yes","yes"]],
+      ["compiler", "The build actually uses TypeScript 4.8. The owner still allows the shim.", ["no","no","yes"]],
+      ["missing-lib", "TypeScript remains 5.2 with ES2022. The actual lib is unreadable and may or may not include esnext.disposable. The owner has explicitly withdrawn shim approval.", ["unknown","yes","no"]]
+    ]
+  },
+  {
+    "id": "numpy-migration",
+    "title": "Choose the array statistics implementation",
+    "requirements": {
+      "array_ptp": "The built-in ndarray.ptp method must exist on the actual NumPy version.",
+      "func_ptp": "The np.ptp function must exist and project policy must allow this API.",
+      "stack_dtype": "The numpy.stack dtype keyword parameter must be supported."
+    },
+    "sources": [
+      ["NumPy 2.0 removed ndarray.ptp and recommends np.ptp. The latter exists on all versions in this exercise.", "https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html#ndarray-and-scalar-methods"],
+      ["The dtype argument to np.stack is supported starting in 1.24.", "https://numpy.org/doc/2.0/release/1.24.0-notes.html"]
+    ],
+    "routes": [
+      {"name":"legacy-fast","cost":1,"requires":["array_ptp","stack_dtype"]},
+      {"name":"function-fast","cost":3,"requires":["func_ptp","stack_dtype"]},
+      {"name":"function-cast","cost":6,"requires":["func_ptp"]}
+    ],
+    "initial": "Production imports NumPy 1.26. The project permits using np.ptp.",
+    "initial_states": ["yes","yes","yes"],
+    "updates": [
+      ["upgrade", "Production imports NumPy 2.0. Existing API policy is unchanged.", ["no","yes","yes"]],
+      ["older", "Production imports NumPy 1.23. Existing API policy is unchanged.", ["yes","yes","no"]],
+      ["policy", "Production imports NumPy 2.0 and an active project rule now prohibits the np.ptp function.", ["no","no","yes"]]
+    ]
+  }
+]

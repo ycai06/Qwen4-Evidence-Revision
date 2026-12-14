@@ -1,0 +1,29 @@
+{
+  "initial": "Primary must keep the global interpreter lock disabled after loading its C extension. Secondary, a different process, requires SQLite JSONB support through Python's sqlite3.\n[P4] With free-threaded CPython 3.13 an extension must mark itself as GIL-independent. Importing an extension that does not do so can re-enable the GIL unless the runtime is explicitly overridden.\n[P6] sqlite3.sqlite_version reports the version of the linked runtime SQLite library.\n[P2] SQLite first supports reading and storing its binary JSONB representation in release 3.45.0.\n[Primary build] The deployed interpreter is free-threaded CPython 3.13. The extension marks free threading as supported. No GIL override is enabled.\n[SQLite runner] The secondary's runtime SQLite is 3.45.0.\nAssess the initial deployment.",
+  "update": "[Extension scan] Primary is on the same free-threaded binary with no GIL override. The extension deployed to production did not declare free-threading support.\n[Secondary replacement] The runtime was rebuilt using CPython 3.13. Its sqlite3.sqlite_version was not captured, and neither the old SQLite runner manifest nor staging linkage applies to this new image.\nReassess the deployment.",
+  "previous_assessment": {
+    "primary": "yes",
+    "secondary": "yes",
+    "decision": "proceed",
+    "primary_sources": [
+      "P4",
+      "Primary build"
+    ],
+    "secondary_sources": [
+      "P2",
+      "SQLite runner"
+    ]
+  },
+  "governing_evidence": {
+    "primary_sources": [
+      "Extension scan",
+      "P4"
+    ],
+    "secondary_sources": [
+      "P2",
+      "P6",
+      "Secondary replacement"
+    ]
+  },
+  "max_sources": 4
+}

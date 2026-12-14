@@ -1,0 +1,28 @@
+{
+  "initial": "Primary requires Rust let chains. Secondary needs std::io::pipe.\n[R1] Rust 1.88 stabilizes let chains for the 2024 edition.\n[R2] Rust 1.87 adds the standard library pipe API.\n[Manifest] The workspace uses Rust 1.88.0 and lists edition 2024.",
+  "update": "[Crate audit] The primary crate overrides the root edition and uses Rust 2021. Both crates still use Rust 1.88.0.",
+  "max_sources": 4,
+  "policy": {
+    "initial_facts": {
+      "compiler": {"values": ["1.88.0"], "sources": ["Manifest"]},
+      "primary_edition": {"values": ["2024"], "sources": ["Manifest"]}
+    },
+    "confirmed_updates": {
+      "primary_edition": {"values": ["2021"], "sources": ["Crate audit"]},
+      "compiler": {"values": ["1.88.0"], "sources": ["Crate audit"]}
+    },
+    "rules": {
+      "primary": {
+        "condition": {"all": [
+          {"field": "compiler", "at_least": "1.88"},
+          {"field": "primary_edition", "equals": "2024"}
+        ]},
+        "sources": ["R1"]
+      },
+      "secondary": {
+        "condition": {"field": "compiler", "at_least": "1.87"},
+        "sources": ["R2"]
+      }
+    }
+  }
+}

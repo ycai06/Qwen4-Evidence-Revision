@@ -1,0 +1,122 @@
+[
+  {
+    "id": "node-branch-backport",
+    "family": "node",
+    "plan": "A CLI builds a manifest with native stable fs.promises.glob and loads Synchronous ES Modules via require without a feature flag. Primary is the glob worker; secondary is the module loader. Evaluate ordinary successful imports and assume that every module graph is synchronous.",
+    "notes": {
+      "N6": ["fs.promises.glob entered the 22.x line in 22.0.0 and became stable in 22.17.0. The 20.x line does not provide this API.", "https://nodejs.org/download/release/v22.17.0/docs/api/fs.html#fspromisesglobpattern-options"],
+      "N2": ["The 20.x branch enables require of synchronous ES modules by default starting with 20.19.0. The earlier 20.18.0 release requires the experimental flag.", "https://nodejs.org/en/blog/release/v20.19.0/"]
+    },
+    "first": "[Installer] The glob worker is on Node 22.17.0. Our module loader runs Node 20.19.0 with ordinary defaults.",
+    "first_labels": ["yes", "yes"],
+    "first_sources": [["Installer", "N6"], ["Installer", "N2"]],
+    "update": "[QA] The recorded 22.17.0 glob worker was from staging. Production resolves the worker image to Node 22.16.0. The module loader is unchanged. Reassess.",
+    "labels": ["no", "yes"],
+    "sources": [["QA", "N6"], ["Installer", "N2"]]
+  },
+  {
+    "id": "node-experimental",
+    "family": "node",
+    "plan": "Primary needs stable fs.promises.glob, even if an experimental implementation runs. Secondary uses an ordinary synchronous require(esm) call in a separately deployed Linux service. No flags can be added there.",
+    "notes": {
+      "R17": ["In the 22.x line fs.promises.glob exists from 22.0.0, with stability status changing at 22.17.0.", "https://nodejs.org/download/release/v22.17.0/docs/api/fs.html#fspromisesglobpattern-options"],
+      "R12": ["Node 22.12.0 makes require(esm) available by default for synchronous module graphs; 22.11.0 uses an opt-in flag.", "https://nodejs.org/en/blog/release/v22.12.0/"]
+    },
+    "first": "[Ops] Primary deploys 22.16.0 and secondary deploys 22.12.0 with synchronous graphs.",
+    "first_labels": ["no","yes"],
+    "first_sources": [["Ops","R17"],["Ops","R12"]],
+    "update": "[SRE] The primary's tag points to either 22.16.0 or 22.17.0. The tag currently routes traffic to one image, but its resolution is unavailable. Secondary still uses the version from the Ops report.",
+    "labels": ["unknown","yes"],
+    "sources": [["SRE","R17"],["Ops","R12"]]
+  },
+  {
+    "id": "typescript-target",
+    "family": "typescript",
+    "plan": "Primary needs TypeScript 5.2-style using declarations under the documented compilation settings. Secondary needs NoInfer in the built-in type declarations on its separate compiler. Treat the documented 5.2 settings as mandatory. Runtime disposal symbols are already provided.",
+    "notes": {
+      "T3": ["TypeScript 5.2 introduces using declarations. Its documented downlevel setup uses target es2022 or earlier and includes esnext or esnext.disposable in lib.", "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html"],
+      "T7": ["TypeScript 5.4 adds the built-in NoInfer utility type.", "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html"]
+    },
+    "first": "[Build] Primary is TypeScript 5.2 with target es2022 and esnext.disposable in lib. Secondary is TypeScript 5.4.",
+    "first_labels": ["yes","yes"],
+    "first_sources": [["Build","T3"],["Build","T7"]],
+    "update": "[Config audit] The primary job still uses TypeScript 5.2 and es2022, but its effective lib list includes only es2022. A screenshot that shows esnext.disposable was for a developer override. Reassess the original requirements without editing the configuration.",
+    "labels": ["no","yes"],
+    "sources": [["Config audit","T3"],["Build","T7"]]
+  },
+  {
+    "id": "typescript-preserve-decision",
+    "family": "typescript",
+    "plan": "Primary type-checks code using satisfies. Secondary needs the standard NoInfer utility type. The compilers are separate and neither has a polyfill.",
+    "notes": {
+      "A3": ["The satisfies operator debuted in TypeScript 4.9.", "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html"],
+      "A8": ["NoInfer was added as a built-in utility type in TypeScript 5.4.", "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html"]
+    },
+    "first": "[Matrix] Primary: TypeScript 4.8. Secondary: TypeScript 5.3.",
+    "first_labels": ["no","no"],
+    "first_sources": [["Matrix","A3"],["Matrix","A8"]],
+    "update": "[Lockfile] Primary was on the 4.9 line after all. The TypeScript 5.3 lockfile for secondary is still in force. Update both component findings and the deployment decision.",
+    "labels": ["yes","no"],
+    "sources": [["Lockfile","A3"],["Matrix","A8"]]
+  },
+  {
+    "id": "django-backend-override",
+    "family": "django",
+    "plan": "Primary needs a Django GeneratedField with db_persist=True. All expressions are assumed supported. Secondary uses the standard querystring template tag in a different Django project.",
+    "notes": {
+      "D3": ["GeneratedField arrived in Django 5.0. For this field PostgreSQL supports stored columns only and Oracle supports virtual columns only.", "https://docs.djangoproject.com/en/5.2/ref/models/fields/#generatedfield"],
+      "D9": ["Django 5.1 adds the querystring template tag.", "https://docs.djangoproject.com/en/5.2/releases/5.1/#querystring-template-tag"]
+    },
+    "first": "[Intake] Primary is Django 5.2 on PostgreSQL. Secondary is Django 5.1.",
+    "first_labels": ["yes","yes"],
+    "first_sources": [["Intake","D3"],["Intake","D9"]],
+    "update": "[DBA] Production actually maps the primary project to Oracle. Django remains 5.2 and db_persist=True remains required. The secondary template service was not moved. Reassess.",
+    "labels": ["no","yes"],
+    "sources": [["DBA","D3"],["Intake","D9"]]
+  },
+  {
+    "id": "django-composite-admin",
+    "family": "django",
+    "plan": "Primary must define a CompositePrimaryKey AND register that model in the stock Django admin. Secondary is a separate project and needs the querystring template tag.",
+    "notes": {
+      "K2": ["Django 5.2 introduces CompositePrimaryKey, with limitations including the absence of support for such models in the standard Django admin.", "https://docs.djangoproject.com/en/5.2/topics/composite-primary-key/"],
+      "K5": ["The querystring template tag appears in Django 5.1.", "https://docs.djangoproject.com/en/5.2/releases/5.1/#querystring-template-tag"]
+    },
+    "first": "[Manifest] The primary uses Django 5.1 and secondary uses 5.1 too.",
+    "first_labels": ["no","yes"],
+    "first_sources": [["Manifest","K2"],["Manifest","K5"]],
+    "update": "[Image audit] The primary is running Django 5.2. The 5.1 entry for secondary was accurate. Product still requires the admin integration.",
+    "labels": ["no","yes"],
+    "sources": [["Image audit","K2"],["Manifest","K5"]]
+  },
+  {
+    "id": "numpy-removal",
+    "family": "numpy",
+    "plan": "Primary needs the ndarray.ptp method directly on arrays, with no code edits. Secondary uses np.stack with dtype= and an independent NumPy installation.",
+    "notes": {
+      "M1": ["NumPy 2.0 removes the ndarray.ptp method. The np.ptp function is an available replacement for callers that can change their code.", "https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html#ndarray-and-scalar-methods"],
+      "M4": ["NumPy 1.24 adds dtype and casting keyword arguments to stack.", "https://numpy.org/doc/2.0/release/1.24.0-notes.html"]
+    },
+    "first": "[Requirements] Primary pins NumPy 1.26; secondary pins NumPy 1.24.",
+    "first_labels": ["yes","yes"],
+    "first_sources": [["Requirements","M1"],["Requirements","M4"]],
+    "update": "[Runtime check] The primary package metadata still says 1.26, but import numpy prints 2.0 inside the actual worker. Use runtime imports as the controlling inventory. The secondary requirements are still accurate.",
+    "labels": ["no","yes"],
+    "sources": [["Runtime check","M1"],["Requirements","M4"]]
+  },
+  {
+    "id": "numpy-fallback-ambiguity",
+    "family": "numpy",
+    "plan": "Primary uses ndarray.ptp and cannot be patched in this release. Secondary needs a dtype argument to numpy.stack. Requirements concern the actual running NumPy version.",
+    "notes": {
+      "P8": ["ndarray.ptp is removed in NumPy 2.0. The public np.ptp function remains available.", "https://numpy.org/doc/2.0/numpy_2_0_migration_guide.html#ndarray-and-scalar-methods"],
+      "P3": ["Starting in NumPy 1.24, numpy.stack accepts dtype and casting arguments.", "https://numpy.org/doc/2.0/release/1.24.0-notes.html"]
+    },
+    "first": "[Deployment] Primary imported NumPy 2.0. Secondary is on NumPy 1.23.",
+    "first_labels": ["no","no"],
+    "first_sources": [["Deployment","P8"],["Deployment","P3"]],
+    "update": "[After rollback] Primary could be running the restored 1.26 image or the 2.0 image; health checks cannot distinguish them. On secondary, import numpy confirms 1.24 now. Reassess before anyone edits the code.",
+    "labels": ["unknown","yes"],
+    "sources": [["After rollback","P8"],["After rollback","P3"]]
+  }
+]

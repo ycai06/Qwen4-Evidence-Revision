@@ -1,0 +1,89 @@
+{
+  "flip": {
+    "primary": {
+      "items": 13,
+      "parents": 13,
+      "delta_pp": -7.69,
+      "ci95_pp": [
+        -23.08,
+        0.0
+      ]
+    },
+    "decision": {
+      "items": 13,
+      "parents": 13,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "supported": {
+      "items": 13,
+      "parents": 13,
+      "delta_pp": -15.38,
+      "ci95_pp": [
+        -38.46,
+        0.0
+      ]
+    }
+  },
+  "stable": {
+    "primary": {
+      "items": 9,
+      "parents": 9,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "decision": {
+      "items": 9,
+      "parents": 9,
+      "delta_pp": -11.11,
+      "ci95_pp": [
+        -33.33,
+        0.0
+      ]
+    },
+    "supported": {
+      "items": 9,
+      "parents": 9,
+      "delta_pp": -33.33,
+      "ci95_pp": [
+        -66.67,
+        -11.11
+      ]
+    }
+  },
+  "unknown": {
+    "primary": {
+      "items": 10,
+      "parents": 10,
+      "delta_pp": 10.0,
+      "ci95_pp": [
+        0.0,
+        30.0
+      ]
+    },
+    "decision": {
+      "items": 10,
+      "parents": 10,
+      "delta_pp": -30.0,
+      "ci95_pp": [
+        -60.0,
+        -10.0
+      ]
+    },
+    "supported": {
+      "items": 10,
+      "parents": 10,
+      "delta_pp": -30.0,
+      "ci95_pp": [
+        -70.0,
+        10.0
+      ]
+    }
+  }
+}

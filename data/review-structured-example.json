@@ -1,0 +1,18 @@
+{
+  "initial": "Software: CPython standard library. Asset register: live edge is X280, live core is X931, staging edge is X701.\nPrimary is live edge and requires bundled distutils without any third-party shim. Secondary is live core and requires bundled imghdr module.\n[R20] Version 3.12 first supports sqlite3.Connection.autocommit transaction control.\n[R13] Version 3.14 first supports standard-library pathlib Path.copy method.\n[R67] Version 3.13 removes bundled imghdr module.\n[R32] Version 3.12 removes bundled distutils without any third-party shim.\n[A68] Signed Inventory for X280, generation 10, version 3.11.\n[A18] Signed Inventory for X931, generation 10, version 3.11.\nAssess the deployment from this packet.",
+  "previous_assessment": {
+    "primary": "yes",
+    "secondary": "yes",
+    "decision": "proceed",
+    "primary_sources": [
+      "A68",
+      "R32"
+    ],
+    "secondary_sources": [
+      "A18",
+      "R67"
+    ]
+  },
+  "update": "Review the follow-up packet.\n[A15] Latest worksheet, X280, generation 19. Planned version: 3.11.\nSigned Inventory, X701, generation 15. Actual version: 3.12.\nWorksheet W0002. Team 83 logged a archival import. Asset X2852. Generation 374; package 18.28.5. This record applies to a separate environment and requires no change to the rollout.\n[A85] Signed Inventory, X280, generation 11. Actual version: 3.11.\n[A44] Signed Inventory, X280, generation 12. Actual version: 3.12.\nWorksheet W0000. Team 24 logged a test replica. Asset X8301. Generation 794; package 1.14.7. This record applies to a separate environment and requires no change to the rollout.\nWorksheet W0003. Team 55 logged a gateway emulator. Asset X1735. Generation 755; package 1.34.1. This record applies to a separate environment and requires no change to the rollout.\nTicket T62. Asset X931. Suggested version: 3.12. No new signed inventory was filed for core.\nWorksheet W0001. Team 18 logged a snapshot. Asset X1674. Generation 781; package 19.19.12. This record applies to a separate environment and requires no change to the rollout.\nReassess both capabilities and cite the governing records.",
+  "structured_inventory": true
+}
