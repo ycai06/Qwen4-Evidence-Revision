@@ -2,7 +2,9 @@
 
 Can a targeted Qwen4-35B-A3B LoRA update a deployment decision when the controlling evidence changes and preserve conclusions about unaffected components? The study compares stock generation, a checklist prompt, a fresh-context baseline, evidence shortlisting, and LoRA.
 
-[First study](docs/findings.md) · [Evidence authority protocol](docs/authority-protocol.md) · [Adapter card](docs/model-card.md)
+[Authority follow-up](docs/authority-results.md) · [Protocol](docs/authority-protocol.md) · [First study](docs/findings.md) · [Adapter card](docs/model-card.md)
+
+The authority follow-up combines a scoped inventory resolver with Qwen4 value extraction. It got the statuses, verdict, and citations right in 33/36 trials on the first cohort and 21/24 on eight other software ecosystems. The same stock Qwen4 checkpoint scored 6/36 and 4/24. These are simulated deployments with explicit evidence authority policies.
 
 ## Review scoped evidence
 

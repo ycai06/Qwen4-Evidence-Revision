@@ -1,0 +1,262 @@
+[
+  {
+    "id": "sqlite-kiosk",
+    "direct_prompt_tokens": {
+      "forward": 793,
+      "early-24": 2469,
+      "middle-24": 2469,
+      "late-24": 2469,
+      "early-64": 5228,
+      "middle-64": 5228,
+      "late-64": 5228
+    },
+    "gated_prompt_digest": "9fdb3421dd5f975b347ccde81c2976b5a499532c7ab6403990ae5e13488af41a"
+  },
+  {
+    "id": "python-doc-index",
+    "direct_prompt_tokens": {
+      "forward": 786,
+      "early-24": 2416,
+      "middle-24": 2416,
+      "late-24": 2416,
+      "early-64": 5109,
+      "middle-64": 5109,
+      "late-64": 5109
+    },
+    "gated_prompt_digest": "4181169bf0a91cb7c02f08af34eed4506f553bf58bec7d6a2ca38be88825fd17"
+  },
+  {
+    "id": "ts-incremental",
+    "direct_prompt_tokens": {
+      "forward": 795,
+      "early-24": 2364,
+      "middle-24": 2364,
+      "late-24": 2364,
+      "early-64": 5047,
+      "middle-64": 5047,
+      "late-64": 5047
+    },
+    "gated_prompt_digest": "7027d430f336edc5bfd043e32586a4c58aeae319901db6ddcfbdf717c320dc21"
+  },
+  {
+    "id": "rust-tools",
+    "direct_prompt_tokens": {
+      "forward": 811,
+      "early-24": 2475,
+      "middle-24": 2475,
+      "late-24": 2475,
+      "early-64": 5197,
+      "middle-64": 5197,
+      "late-64": 5197
+    },
+    "gated_prompt_digest": "da916f50047b2b5ea10cfe3862daac76774d4b5208737e6f562f1dd8d229282c"
+  },
+  {
+    "id": "go-command-center",
+    "direct_prompt_tokens": {
+      "forward": 777,
+      "early-24": 2441,
+      "middle-24": 2441,
+      "late-24": 2441,
+      "early-64": 5152,
+      "middle-64": 5152,
+      "late-64": 5152
+    },
+    "gated_prompt_digest": "dd2b8b3ee1d6625cf1643902ec471cfa1aabf6c4c04b782ed7374d02b465588f"
+  },
+  {
+    "id": "java-ledger",
+    "direct_prompt_tokens": {
+      "forward": 772,
+      "early-24": 2218,
+      "middle-24": 2218,
+      "late-24": 2218,
+      "early-64": 4617,
+      "middle-64": 4617,
+      "late-64": 4617
+    },
+    "gated_prompt_digest": "950c6982206ab46b35ca4e8d5880e062049ba746ed84df9aeb7741840f43220b"
+  },
+  {
+    "id": "php-publishing",
+    "direct_prompt_tokens": {
+      "forward": 749,
+      "early-24": 2347,
+      "middle-24": 2347,
+      "late-24": 2347,
+      "early-64": 4993,
+      "middle-64": 4993,
+      "late-64": 4993
+    },
+    "gated_prompt_digest": "60162e9c13c2b787b07b78c2ea682aa5671dcd36b4c6c40be4e5a4196f4491a5"
+  },
+  {
+    "id": "kotlin-artifacts",
+    "direct_prompt_tokens": {
+      "forward": 781,
+      "early-24": 2433,
+      "middle-24": 2433,
+      "late-24": 2433,
+      "early-64": 5192,
+      "middle-64": 5192,
+      "late-64": 5192
+    },
+    "gated_prompt_digest": "883157cfd521e2fec04e08cdfc8625cfa885039b4ff8f67e76d3ba7175b9c672"
+  },
+  {
+    "id": "build-scripts",
+    "direct_prompt_tokens": {
+      "forward": 853,
+      "early-24": 2536,
+      "middle-24": 2536,
+      "late-24": 2536,
+      "early-64": 5307,
+      "middle-64": 5307,
+      "late-64": 5307
+    },
+    "gated_prompt_digest": "14fe76f5bb553629748dc7ebcd97627e6a563a13bcfc157ca0ab9ed3ed977a50"
+  },
+  {
+    "id": "swift-checkout",
+    "direct_prompt_tokens": {
+      "forward": 765,
+      "early-24": 2358,
+      "middle-24": 2358,
+      "late-24": 2358,
+      "early-64": 5091,
+      "middle-64": 5091,
+      "late-64": 5091
+    },
+    "gated_prompt_digest": "ed96e9966ffcf40ba2ba53eee1dde0d6c1737c83f477d7709bd47951fc5af17a"
+  },
+  {
+    "id": "kube-batch",
+    "direct_prompt_tokens": {
+      "forward": 805,
+      "early-24": 2429,
+      "middle-24": 2429,
+      "late-24": 2429,
+      "early-64": 5183,
+      "middle-64": 5183,
+      "late-64": 5183
+    },
+    "gated_prompt_digest": "e18b34dd18f7dbd948bed3bb3a98e49b9971940cb929a0ac4c0d4e5cb2d2ed5d"
+  },
+  {
+    "id": "pg-operations",
+    "direct_prompt_tokens": {
+      "forward": 859,
+      "early-24": 2594,
+      "middle-24": 2594,
+      "late-24": 2594,
+      "early-64": 5324,
+      "middle-64": 5324,
+      "late-64": 5324
+    },
+    "gated_prompt_digest": "17fcc4165af94c89dbff064b998160d3656302a9b97b2e5719571a1770090453"
+  },
+  {
+    "id": "rails-receipts",
+    "direct_prompt_tokens": {
+      "forward": 859,
+      "early-24": 2475,
+      "middle-24": 2475,
+      "late-24": 2475,
+      "early-64": 5160,
+      "middle-64": 5160,
+      "late-64": 5160
+    },
+    "gated_prompt_digest": "c09ce29f3ce56f8d1098ab10b7b7ef3ac82605249329d7f95810e3d2d0e0c36b"
+  },
+  {
+    "id": "gradle-workstations",
+    "direct_prompt_tokens": {
+      "forward": 848,
+      "early-24": 2539,
+      "middle-24": 2539,
+      "late-24": 2539,
+      "early-64": 5358,
+      "middle-64": 5358,
+      "late-64": 5358
+    },
+    "gated_prompt_digest": "3f8ab73386aacb459a861a322a4d02ba7ab206e6ad54cb43910b67cc23390947"
+  },
+  {
+    "id": "curl-ingest",
+    "direct_prompt_tokens": {
+      "forward": 809,
+      "early-24": 2472,
+      "middle-24": 2472,
+      "late-24": 2472,
+      "early-64": 5290,
+      "middle-64": 5290,
+      "late-64": 5290
+    },
+    "gated_prompt_digest": "9c272f657e121fdc52c81d43af0e13271864ab23260fb498c7189fb5e8f49f52"
+  },
+  {
+    "id": "redis-retention",
+    "direct_prompt_tokens": {
+      "forward": 817,
+      "early-24": 2481,
+      "middle-24": 2481,
+      "late-24": 2481,
+      "early-64": 5201,
+      "middle-64": 5201,
+      "late-64": 5201
+    },
+    "gated_prompt_digest": "b1f6f66b8a4b331146eaed3a740c3d1c6f664206e2dedab2953335af7e628fa2"
+  },
+  {
+    "id": "spark-jobs",
+    "direct_prompt_tokens": {
+      "forward": 814,
+      "early-24": 2481,
+      "middle-24": 2481,
+      "late-24": 2481,
+      "early-64": 5204,
+      "middle-64": 5204,
+      "late-64": 5204
+    },
+    "gated_prompt_digest": "8513201751b9ae20d7d01ae382ade46d50a01033a4f0e255d96ae308644a75cf"
+  },
+  {
+    "id": "compose-pair",
+    "direct_prompt_tokens": {
+      "forward": 832,
+      "early-24": 2551,
+      "middle-24": 2551,
+      "late-24": 2551,
+      "early-64": 5299,
+      "middle-64": 5299,
+      "late-64": 5299
+    },
+    "gated_prompt_digest": "c2d5ee5d19e79e9c364fa0a4e1419a389895817e4d554433aa131392ee4427bd"
+  },
+  {
+    "id": "node-poller",
+    "direct_prompt_tokens": {
+      "forward": 877,
+      "early-24": 2557,
+      "middle-24": 2557,
+      "late-24": 2557,
+      "early-64": 5380,
+      "middle-64": 5380,
+      "late-64": 5380
+    },
+    "gated_prompt_digest": "e064c1d4e890023b64b7d45cf1ec42807a5fed66838a560c75b41bdb6fb9ec89"
+  },
+  {
+    "id": "dotnet-analyzers",
+    "direct_prompt_tokens": {
+      "forward": 834,
+      "early-24": 2331,
+      "middle-24": 2331,
+      "late-24": 2331,
+      "early-64": 4804,
+      "middle-64": 4804,
+      "late-64": 4804
+    },
+    "gated_prompt_digest": "d5b0239fa5a8d1466a53c6ea07454d87bc1851864b31af381991c7bf8b9cb05e"
+  }
+]

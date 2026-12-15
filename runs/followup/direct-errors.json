@@ -1,0 +1,1243 @@
+{
+  "examples": {
+    "after_effective_cutoff": [
+      {
+        "citations": [
+          {
+            "id": "ref-675",
+            "side": "primary"
+          },
+          {
+            "id": "ref-675",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "java-ledger",
+        "layout": "forward",
+        "method": "base"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-675",
+            "side": "primary"
+          },
+          {
+            "id": "ref-675",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "java-ledger",
+        "layout": "forward",
+        "method": "checklist"
+      }
+    ],
+    "lower_rank": [
+      {
+        "citations": [
+          {
+            "id": "ref-465",
+            "side": "primary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "go-command-center",
+        "layout": "rotated",
+        "method": "checklist"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-522",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "php-publishing",
+        "layout": "forward",
+        "method": "adapter"
+      }
+    ],
+    "missing_full_provenance": [
+      {
+        "citations": [
+          {
+            "id": "ref-477",
+            "side": "primary"
+          },
+          {
+            "id": "ref-302",
+            "side": "secondary"
+          },
+          {
+            "id": "ref-500",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "adapter"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-477",
+            "side": "primary"
+          },
+          {
+            "id": "ref-302",
+            "side": "secondary"
+          },
+          {
+            "id": "ref-500",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "base"
+      }
+    ],
+    "older_same_rank": [
+      {
+        "citations": [
+          {
+            "id": "ref-410",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "go-command-center",
+        "layout": "forward",
+        "method": "base"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-410",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "go-command-center",
+        "layout": "forward",
+        "method": "checklist"
+      }
+    ],
+    "unranked_forecast": [
+      {
+        "citations": [
+          {
+            "id": "ref-967",
+            "side": "primary"
+          },
+          {
+            "id": "ref-967",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "adapter"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-967",
+            "side": "primary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "base"
+      }
+    ],
+    "withdrawn": [
+      {
+        "citations": [
+          {
+            "id": "ref-477",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "adapter"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-477",
+            "side": "secondary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "base"
+      }
+    ],
+    "wrong_field": [
+      {
+        "citations": [
+          {
+            "id": "ref-500",
+            "side": "primary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "adapter"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-302",
+            "side": "primary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "build-scripts",
+        "layout": "forward",
+        "method": "checklist"
+      }
+    ],
+    "wrong_rule": [
+      {
+        "citations": [
+          {
+            "id": "ref-475",
+            "side": "primary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "go-command-center",
+        "layout": "reverse",
+        "method": "base"
+      },
+      {
+        "citations": [
+          {
+            "id": "ref-475",
+            "side": "primary"
+          }
+        ],
+        "cohort": "audit",
+        "id": "go-command-center",
+        "layout": "rotated",
+        "method": "adapter"
+      }
+    ]
+  },
+  "groups": {
+    "adapter": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 3,
+          "exposed_responses": 9,
+          "histories": 3,
+          "responses": 6
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 2,
+          "responses": 5
+        },
+        "missing_full_provenance": {
+          "histories": 18,
+          "responses": 44
+        },
+        "older_same_rank": {
+          "exposed_histories": 16,
+          "exposed_responses": 48,
+          "histories": 5,
+          "responses": 10
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 12,
+          "exposed_responses": 36,
+          "histories": 2,
+          "responses": 5
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 4,
+          "exposed_responses": 12,
+          "histories": 3,
+          "responses": 8
+        },
+        "wrong_field": {
+          "exposed_histories": 14,
+          "exposed_responses": 42,
+          "histories": 7,
+          "responses": 14
+        },
+        "wrong_rule": {
+          "exposed_histories": 20,
+          "exposed_responses": 60,
+          "histories": 1,
+          "responses": 1
+        },
+        "wrong_scope": {
+          "exposed_histories": 17,
+          "exposed_responses": 51,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 20,
+      "metrics": {
+        "correct_verdict_with_status_error": 10,
+        "exact_citation_mismatch": 46,
+        "extraneous_citation": 37,
+        "false_approval": 15,
+        "internally_inconsistent_verdict": 0,
+        "status_pair_error": 35,
+        "valid_citation_arrays": 60,
+        "verdict_error": 25,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 60
+    },
+    "all": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 3,
+          "exposed_responses": 27,
+          "histories": 3,
+          "responses": 23
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 5,
+          "exposed_responses": 45,
+          "histories": 4,
+          "responses": 19
+        },
+        "missing_full_provenance": {
+          "histories": 18,
+          "responses": 121
+        },
+        "older_same_rank": {
+          "exposed_histories": 16,
+          "exposed_responses": 144,
+          "histories": 8,
+          "responses": 35
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 12,
+          "exposed_responses": 108,
+          "histories": 5,
+          "responses": 23
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 4,
+          "exposed_responses": 36,
+          "histories": 3,
+          "responses": 25
+        },
+        "wrong_field": {
+          "exposed_histories": 14,
+          "exposed_responses": 126,
+          "histories": 9,
+          "responses": 42
+        },
+        "wrong_rule": {
+          "exposed_histories": 20,
+          "exposed_responses": 180,
+          "histories": 2,
+          "responses": 4
+        },
+        "wrong_scope": {
+          "exposed_histories": 17,
+          "exposed_responses": 153,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 20,
+      "metrics": {
+        "correct_verdict_with_status_error": 39,
+        "exact_citation_mismatch": 148,
+        "extraneous_citation": 121,
+        "false_approval": 23,
+        "internally_inconsistent_verdict": 20,
+        "status_pair_error": 127,
+        "valid_citation_arrays": 180,
+        "verdict_error": 88,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 180
+    },
+    "audit": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 2,
+          "exposed_responses": 18,
+          "histories": 2,
+          "responses": 15
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 2,
+          "exposed_responses": 18,
+          "histories": 2,
+          "responses": 10
+        },
+        "missing_full_provenance": {
+          "histories": 11,
+          "responses": 76
+        },
+        "older_same_rank": {
+          "exposed_histories": 10,
+          "exposed_responses": 90,
+          "histories": 6,
+          "responses": 32
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 7,
+          "exposed_responses": 63,
+          "histories": 4,
+          "responses": 14
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 18,
+          "histories": 2,
+          "responses": 17
+        },
+        "wrong_field": {
+          "exposed_histories": 9,
+          "exposed_responses": 81,
+          "histories": 5,
+          "responses": 31
+        },
+        "wrong_rule": {
+          "exposed_histories": 12,
+          "exposed_responses": 108,
+          "histories": 2,
+          "responses": 4
+        },
+        "wrong_scope": {
+          "exposed_histories": 10,
+          "exposed_responses": 90,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 12,
+      "metrics": {
+        "correct_verdict_with_status_error": 32,
+        "exact_citation_mismatch": 90,
+        "extraneous_citation": 82,
+        "false_approval": 12,
+        "internally_inconsistent_verdict": 11,
+        "status_pair_error": 80,
+        "valid_citation_arrays": 108,
+        "verdict_error": 48,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 108
+    },
+    "audit/adapter": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 4
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 1,
+          "responses": 3
+        },
+        "missing_full_provenance": {
+          "histories": 11,
+          "responses": 29
+        },
+        "older_same_rank": {
+          "exposed_histories": 10,
+          "exposed_responses": 30,
+          "histories": 5,
+          "responses": 10
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 7,
+          "exposed_responses": 21,
+          "histories": 1,
+          "responses": 2
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 5
+        },
+        "wrong_field": {
+          "exposed_histories": 9,
+          "exposed_responses": 27,
+          "histories": 5,
+          "responses": 11
+        },
+        "wrong_rule": {
+          "exposed_histories": 12,
+          "exposed_responses": 36,
+          "histories": 1,
+          "responses": 1
+        },
+        "wrong_scope": {
+          "exposed_histories": 10,
+          "exposed_responses": 30,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 12,
+      "metrics": {
+        "correct_verdict_with_status_error": 9,
+        "exact_citation_mismatch": 29,
+        "extraneous_citation": 26,
+        "false_approval": 7,
+        "internally_inconsistent_verdict": 0,
+        "status_pair_error": 22,
+        "valid_citation_arrays": 36,
+        "verdict_error": 13,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 36
+    },
+    "audit/base": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 5
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 1,
+          "responses": 3
+        },
+        "missing_full_provenance": {
+          "histories": 10,
+          "responses": 26
+        },
+        "older_same_rank": {
+          "exposed_histories": 10,
+          "exposed_responses": 30,
+          "histories": 4,
+          "responses": 8
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 7,
+          "exposed_responses": 21,
+          "histories": 2,
+          "responses": 3
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 6
+        },
+        "wrong_field": {
+          "exposed_histories": 9,
+          "exposed_responses": 27,
+          "histories": 4,
+          "responses": 10
+        },
+        "wrong_rule": {
+          "exposed_histories": 12,
+          "exposed_responses": 36,
+          "histories": 2,
+          "responses": 3
+        },
+        "wrong_scope": {
+          "exposed_histories": 10,
+          "exposed_responses": 30,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 12,
+      "metrics": {
+        "correct_verdict_with_status_error": 13,
+        "exact_citation_mismatch": 29,
+        "extraneous_citation": 24,
+        "false_approval": 5,
+        "internally_inconsistent_verdict": 0,
+        "status_pair_error": 24,
+        "valid_citation_arrays": 36,
+        "verdict_error": 11,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 36
+    },
+    "audit/checklist": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 6
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 4
+        },
+        "missing_full_provenance": {
+          "histories": 8,
+          "responses": 21
+        },
+        "older_same_rank": {
+          "exposed_histories": 10,
+          "exposed_responses": 30,
+          "histories": 5,
+          "responses": 14
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 7,
+          "exposed_responses": 21,
+          "histories": 4,
+          "responses": 9
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 2,
+          "responses": 6
+        },
+        "wrong_field": {
+          "exposed_histories": 9,
+          "exposed_responses": 27,
+          "histories": 4,
+          "responses": 10
+        },
+        "wrong_rule": {
+          "exposed_histories": 12,
+          "exposed_responses": 36,
+          "histories": 0,
+          "responses": 0
+        },
+        "wrong_scope": {
+          "exposed_histories": 10,
+          "exposed_responses": 30,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 12,
+      "metrics": {
+        "correct_verdict_with_status_error": 10,
+        "exact_citation_mismatch": 32,
+        "extraneous_citation": 32,
+        "false_approval": 0,
+        "internally_inconsistent_verdict": 11,
+        "status_pair_error": 34,
+        "valid_citation_arrays": 36,
+        "verdict_error": 24,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 36
+    },
+    "base": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 3,
+          "exposed_responses": 9,
+          "histories": 3,
+          "responses": 8
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 2,
+          "responses": 5
+        },
+        "missing_full_provenance": {
+          "histories": 16,
+          "responses": 42
+        },
+        "older_same_rank": {
+          "exposed_histories": 16,
+          "exposed_responses": 48,
+          "histories": 4,
+          "responses": 8
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 12,
+          "exposed_responses": 36,
+          "histories": 3,
+          "responses": 6
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 4,
+          "exposed_responses": 12,
+          "histories": 3,
+          "responses": 8
+        },
+        "wrong_field": {
+          "exposed_histories": 14,
+          "exposed_responses": 42,
+          "histories": 5,
+          "responses": 12
+        },
+        "wrong_rule": {
+          "exposed_histories": 20,
+          "exposed_responses": 60,
+          "histories": 2,
+          "responses": 3
+        },
+        "wrong_scope": {
+          "exposed_histories": 17,
+          "exposed_responses": 51,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 20,
+      "metrics": {
+        "correct_verdict_with_status_error": 14,
+        "exact_citation_mismatch": 48,
+        "extraneous_citation": 36,
+        "false_approval": 8,
+        "internally_inconsistent_verdict": 0,
+        "status_pair_error": 37,
+        "valid_citation_arrays": 60,
+        "verdict_error": 23,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 60
+    },
+    "checklist": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 3,
+          "exposed_responses": 9,
+          "histories": 3,
+          "responses": 9
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 4,
+          "responses": 9
+        },
+        "missing_full_provenance": {
+          "histories": 14,
+          "responses": 35
+        },
+        "older_same_rank": {
+          "exposed_histories": 16,
+          "exposed_responses": 48,
+          "histories": 7,
+          "responses": 17
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 12,
+          "exposed_responses": 36,
+          "histories": 5,
+          "responses": 12
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 4,
+          "exposed_responses": 12,
+          "histories": 3,
+          "responses": 9
+        },
+        "wrong_field": {
+          "exposed_histories": 14,
+          "exposed_responses": 42,
+          "histories": 7,
+          "responses": 16
+        },
+        "wrong_rule": {
+          "exposed_histories": 20,
+          "exposed_responses": 60,
+          "histories": 0,
+          "responses": 0
+        },
+        "wrong_scope": {
+          "exposed_histories": 17,
+          "exposed_responses": 51,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 20,
+      "metrics": {
+        "correct_verdict_with_status_error": 15,
+        "exact_citation_mismatch": 54,
+        "extraneous_citation": 48,
+        "false_approval": 0,
+        "internally_inconsistent_verdict": 20,
+        "status_pair_error": 55,
+        "valid_citation_arrays": 60,
+        "verdict_error": 40,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 60
+    },
+    "transfer": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 1,
+          "exposed_responses": 9,
+          "histories": 1,
+          "responses": 8
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 3,
+          "exposed_responses": 27,
+          "histories": 2,
+          "responses": 9
+        },
+        "missing_full_provenance": {
+          "histories": 7,
+          "responses": 45
+        },
+        "older_same_rank": {
+          "exposed_histories": 6,
+          "exposed_responses": 54,
+          "histories": 2,
+          "responses": 3
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 5,
+          "exposed_responses": 45,
+          "histories": 1,
+          "responses": 9
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 18,
+          "histories": 1,
+          "responses": 8
+        },
+        "wrong_field": {
+          "exposed_histories": 5,
+          "exposed_responses": 45,
+          "histories": 4,
+          "responses": 11
+        },
+        "wrong_rule": {
+          "exposed_histories": 8,
+          "exposed_responses": 72,
+          "histories": 0,
+          "responses": 0
+        },
+        "wrong_scope": {
+          "exposed_histories": 7,
+          "exposed_responses": 63,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 8,
+      "metrics": {
+        "correct_verdict_with_status_error": 7,
+        "exact_citation_mismatch": 58,
+        "extraneous_citation": 39,
+        "false_approval": 11,
+        "internally_inconsistent_verdict": 9,
+        "status_pair_error": 47,
+        "valid_citation_arrays": 72,
+        "verdict_error": 40,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 72
+    },
+    "transfer/adapter": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 1,
+          "exposed_responses": 3,
+          "histories": 1,
+          "responses": 2
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 3,
+          "exposed_responses": 9,
+          "histories": 1,
+          "responses": 2
+        },
+        "missing_full_provenance": {
+          "histories": 7,
+          "responses": 15
+        },
+        "older_same_rank": {
+          "exposed_histories": 6,
+          "exposed_responses": 18,
+          "histories": 0,
+          "responses": 0
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 1,
+          "responses": 3
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 1,
+          "responses": 3
+        },
+        "wrong_field": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 2,
+          "responses": 3
+        },
+        "wrong_rule": {
+          "exposed_histories": 8,
+          "exposed_responses": 24,
+          "histories": 0,
+          "responses": 0
+        },
+        "wrong_scope": {
+          "exposed_histories": 7,
+          "exposed_responses": 21,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 8,
+      "metrics": {
+        "correct_verdict_with_status_error": 1,
+        "exact_citation_mismatch": 17,
+        "extraneous_citation": 11,
+        "false_approval": 8,
+        "internally_inconsistent_verdict": 0,
+        "status_pair_error": 13,
+        "valid_citation_arrays": 24,
+        "verdict_error": 12,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 24
+    },
+    "transfer/base": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 1,
+          "exposed_responses": 3,
+          "histories": 1,
+          "responses": 3
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 3,
+          "exposed_responses": 9,
+          "histories": 1,
+          "responses": 2
+        },
+        "missing_full_provenance": {
+          "histories": 6,
+          "responses": 16
+        },
+        "older_same_rank": {
+          "exposed_histories": 6,
+          "exposed_responses": 18,
+          "histories": 0,
+          "responses": 0
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 1,
+          "responses": 3
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 1,
+          "responses": 2
+        },
+        "wrong_field": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 1,
+          "responses": 2
+        },
+        "wrong_rule": {
+          "exposed_histories": 8,
+          "exposed_responses": 24,
+          "histories": 0,
+          "responses": 0
+        },
+        "wrong_scope": {
+          "exposed_histories": 7,
+          "exposed_responses": 21,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 8,
+      "metrics": {
+        "correct_verdict_with_status_error": 1,
+        "exact_citation_mismatch": 19,
+        "extraneous_citation": 12,
+        "false_approval": 3,
+        "internally_inconsistent_verdict": 0,
+        "status_pair_error": 13,
+        "valid_citation_arrays": 24,
+        "verdict_error": 12,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 24
+    },
+    "transfer/checklist": {
+      "categories": {
+        "after_effective_cutoff": {
+          "exposed_histories": 1,
+          "exposed_responses": 3,
+          "histories": 1,
+          "responses": 3
+        },
+        "duplicate_citation": {
+          "histories": 0,
+          "responses": 0
+        },
+        "lower_rank": {
+          "exposed_histories": 3,
+          "exposed_responses": 9,
+          "histories": 2,
+          "responses": 5
+        },
+        "missing_full_provenance": {
+          "histories": 6,
+          "responses": 14
+        },
+        "older_same_rank": {
+          "exposed_histories": 6,
+          "exposed_responses": 18,
+          "histories": 2,
+          "responses": 3
+        },
+        "unknown_id": {
+          "histories": 0,
+          "responses": 0
+        },
+        "unranked_forecast": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 1,
+          "responses": 3
+        },
+        "unranked_issuer": {
+          "exposed_histories": 0,
+          "exposed_responses": 0,
+          "histories": 0,
+          "responses": 0
+        },
+        "withdrawn": {
+          "exposed_histories": 2,
+          "exposed_responses": 6,
+          "histories": 1,
+          "responses": 3
+        },
+        "wrong_field": {
+          "exposed_histories": 5,
+          "exposed_responses": 15,
+          "histories": 3,
+          "responses": 6
+        },
+        "wrong_rule": {
+          "exposed_histories": 8,
+          "exposed_responses": 24,
+          "histories": 0,
+          "responses": 0
+        },
+        "wrong_scope": {
+          "exposed_histories": 7,
+          "exposed_responses": 21,
+          "histories": 0,
+          "responses": 0
+        }
+      },
+      "histories": 8,
+      "metrics": {
+        "correct_verdict_with_status_error": 5,
+        "exact_citation_mismatch": 22,
+        "extraneous_citation": 16,
+        "false_approval": 0,
+        "internally_inconsistent_verdict": 9,
+        "status_pair_error": 21,
+        "valid_citation_arrays": 24,
+        "verdict_error": 16,
+        "wrong_verdict_with_correct_statuses": 0
+      },
+      "responses": 24
+    }
+  },
+  "layouts": [
+    "forward",
+    "reverse",
+    "rotated"
+  ]
+}

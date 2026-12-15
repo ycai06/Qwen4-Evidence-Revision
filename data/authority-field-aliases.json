@@ -1,0 +1,10 @@
+{
+  "rails-receipts": {"receipt": ["receipt"], "catalog": ["catalog"]},
+  "gradle-workstations": {"primary_gradle": ["primary"], "secondary_gradle": ["secondary"]},
+  "curl-ingest": {"client": ["client", "child"], "error_worker": ["worker", "error worker"]},
+  "redis-retention": {"reader": ["reader"], "expiry": ["expiry"]},
+  "spark-jobs": {"feature": ["feature"], "rollup": ["rollup"]},
+  "compose-pair": {"importer_cli": ["importer", "installer"], "playback_cli": ["playback"]},
+  "node-poller": {"poller": ["poller"], "render": ["render"], "network_enable": ["network_enable"]},
+  "dotnet-analyzers": {"lexer": ["lexer"], "collector": ["collector"]}
+}

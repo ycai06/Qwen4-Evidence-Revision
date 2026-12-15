@@ -23,3 +23,33 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Verify scoped policy example
         run: python review.py data/review-authority-example.json
+      - name: Compare the resolver with the SQLite reference
+        run: python authority_reference.py --iterations 1000
+      - name: Verify published authority trials offline
+        run: |
+          python - <<'PY'
+          import json
+          from itertools import product
+          from pathlib import Path
+
+          from authority_report import read_archive
+
+          layouts = ("forward", "reverse", "rotated", "fresh")
+          methods = ("base", "checklist", "adapter", "extract", "typed", "lexical", "gated")
+          cohorts = {
+              "audit": (layouts, methods),
+              "transfer": (layouts, methods),
+              "replay": (("incident", "hindsight"), ("base", "checklist", "typed", "gated")),
+          }
+          for name, (cohort_layouts, cohort_methods) in cohorts.items():
+              fixtures = Path(f"data/authority-{name}.json")
+              archive = Path(f"runs/followup/{name}.jsonl")
+              if not archive.read_bytes().endswith(b"\n"):
+                  raise SystemExit(f"Truncated archive: {archive}")
+              trials = read_archive(archive, fixtures)
+              histories = [item["id"] for item in json.loads(fixtures.read_bytes())]
+              missing = set(product(histories, cohort_layouts, cohort_methods)) - trials.keys()
+              if missing:
+                  raise SystemExit(f"{name} is missing {len(missing)} core trials: {sorted(missing)[:5]}")
+              print(f"{name}: verified {len(trials)} trials")
+          PY

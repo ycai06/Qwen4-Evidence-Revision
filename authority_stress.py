@@ -106,3 +106,55 @@ def decorate(case, layout, render_record):
         records=case["records"] + extras,
         evidence_ids=case["evidence_ids"] + [row["id"] for row in extras],
     )
+
+
+def main():
+    import argparse
+    import hashlib
+    import json
+    from concurrent.futures import ThreadPoolExecutor
+    from pathlib import Path
+
+    from authority_audit import CHECKLIST, extraction_policy, prepare_history
+    from authority_extract import extract_assessment
+    from context_budget import count_prompt
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--fixtures", type=Path, nargs="+", required=True)
+    parser.add_argument("--endpoint", default="http://127.0.0.1:18214")
+    args = parser.parse_args()
+
+    def summarize(spec):
+        projected = []
+        counts = {}
+
+        def capture(endpoint, messages, schema, **options):
+            request = json.dumps(dict(messages=messages, schema=schema), sort_keys=True)
+            projected.append(hashlib.sha256(request.encode()).hexdigest())
+            return json.dumps(dict.fromkeys(schema["required"], 0)), {}, "stop"
+
+        layouts = ("forward", *STRESS_LAYOUTS)
+        for layout in layouts:
+            case = prepare_history(spec, layout)
+            policy, packet = extraction_policy(case)
+            extract_assessment(policy, packet, "", generate=capture)
+            messages = [dict(message) for message in case["messages"]]
+            messages[-1]["content"] += "\n" + CHECKLIST
+            counts[layout] = count_prompt(args.endpoint, messages)
+        if len(projected) != len(layouts) or len(set(projected)) != 1:
+            raise ValueError(
+                f"Gated extractor inputs changed when padding {spec['id']}"
+            )
+        return dict(
+            id=spec["id"], direct_prompt_tokens=counts, gated_prompt_digest=projected[0]
+        )
+
+    cases = [item for path in args.fixtures for item in json.loads(path.read_text())]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        summaries = list(pool.map(summarize, cases))
+    args.output.write_text(json.dumps(summaries, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

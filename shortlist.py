@@ -109,6 +109,7 @@ def complete(
     lora=None,
     cache_prompt=None,
     effort="off",
+    thinking_budget_tokens=None,
 ):
     payload = dict(
         model="qwen4",
@@ -121,6 +122,8 @@ def complete(
             enable_thinking=effort != "off", reasoning_effort=effort
         ),
     )
+    if thinking_budget_tokens is not None:
+        payload["thinking_budget_tokens"] = thinking_budget_tokens
     if cache_prompt is not None:
         payload["cache_prompt"] = cache_prompt
     if schema is not None:

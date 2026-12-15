@@ -16,7 +16,7 @@ from authority_audit import (
     prepare_history,
     score_response,
 )
-from benchmark import parse, rows
+from benchmark import decision, parse, rows
 
 
 def read_archive(path, fixtures, prepare=prepare_history):
@@ -28,6 +28,19 @@ def read_archive(path, fixtures, prepare=prepare_history):
         key = (row["id"], row["layout"], row["method"])
         if key in result or row.get("fixture_sha256") != digest:
             raise ValueError(f"Duplicate row or fixture mismatch for {key} in {path}")
+        if key[2] in {"gated-described", "gated-anchored"}:
+            aliases = FIXTURES.with_name(
+                "authority-field-descriptions.json"
+            ).read_bytes()
+            if (
+                row.get("field_descriptions_sha256")
+                != hashlib.sha256(aliases).hexdigest()
+            ):
+                raise ValueError(f"Field descriptions changed for {key} in {path}")
+        if key[2] == "gated-anchored":
+            aliases = FIXTURES.with_name("authority-field-aliases.json").read_bytes()
+            if row.get("field_aliases_sha256") != hashlib.sha256(aliases).hexdigest():
+                raise ValueError(f"Field aliases changed for {key} in {path}")
         case = prepare(cases[key[0]], key[1])
         if case["expected"] != row["expected"] or case["mechanism"] != row["mechanism"]:
             raise ValueError(f"Unexpected reference assessment for {key} in {path}")
@@ -38,6 +51,12 @@ def read_archive(path, fixtures, prepare=prepare_history):
         raw = parse(row["raw"])
         diagnosed = Counter()
         if raw is not None:
+            labels = (raw.get("primary"), raw.get("secondary"))
+            if all(label in ("yes", "no", "unknown") for label in labels):
+                diagnosed["well_formed_status_pairs"] += 1
+                diagnosed["inconsistent_verdicts"] += decision(*labels) != raw.get(
+                    "decision"
+                )
             for side in ("primary", "secondary"):
                 before = case["previous"][side]
                 after = case["expected"][side]
@@ -72,6 +91,7 @@ def counts(records):
     return dict(
         diagnostics=diagnosed,
         total=total,
+        finish_reasons=Counter(str(row["finish"]) for row in records),
         exact=sum(row["score"]["exact"] for row in records),
         both_statuses=sum(row["score"]["both_statuses"] for row in records),
         primary=sum(row["score"]["primary"] for row in records),
@@ -185,6 +205,29 @@ def compare_layout(index, method, first, second, metric="exact"):
     )
 
 
+def paired_server_time(index, layouts, baseline, intervention):
+    measurements = defaultdict(list)
+    for (history, layout, method), first in sorted(index.items()):
+        if method != baseline or layout not in layouts:
+            continue
+        second = index.get((history, layout, intervention))
+        if second is None:
+            continue
+        before = median_processing([first])
+        after = median_processing([second])
+        if before and after is not None:
+            measurements[history].append(1 - after / before)
+    complete = [items for items in measurements.values() if len(items) == len(layouts)]
+    values = list(itertools.chain.from_iterable(complete))
+    return dict(
+        baseline=baseline,
+        intervention=intervention,
+        matched_trials=len(values),
+        histories=len(complete),
+        median_reduction=statistics.median(values) if values else None,
+    )
+
+
 def summarize(index, layouts):
     per_method = {}
     per_mechanism = {}
@@ -227,13 +270,18 @@ def summarize(index, layouts):
             ("base", "adapter"),
             ("checklist", "adapter"),
             ("checklist", "gated"),
+            ("base", "gated"),
+            ("adapter", "gated"),
             ("extract", "gated"),
             ("lexical", "gated"),
             ("gated-unique", "gated"),
             ("gated", "gated-described"),
+            ("gated-described", "gated-anchored"),
             ("checklist", "checklist-encoded"),
             ("checklist", "checklist-low"),
             ("checklist", "checklist-high"),
+            ("checklist-high", "checklist-capped"),
+            ("checklist-high", "gated"),
         )
         if baseline in per_method and method in per_method
         for metric in ("exact", "both_statuses")
@@ -247,6 +295,18 @@ def summarize(index, layouts):
         methods=per_method,
         mechanisms=per_mechanism,
         comparisons=comparisons,
+        paired_server_time=[
+            paired_server_time(index, layouts, method, "gated")
+            for method in (
+                "base",
+                "checklist",
+                "adapter",
+                "extract",
+                "checklist-high",
+                "checklist-capped",
+            )
+            if method in per_method and "gated" in per_method
+        ],
         layout_differences=differences,
         rows=len(index),
     )
@@ -256,12 +316,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
+    parser.add_argument("--additional-archive", type=Path, action="append", default=[])
     parser.add_argument(
         "--layouts", nargs="+", default=["forward", "reverse", "rotated"]
     )
+    parser.add_argument("--exclude-case", action="append", default=[])
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = summarize(read_archive(args.archive, args.fixtures), args.layouts)
+    index = read_archive(args.archive, args.fixtures)
+    for archive in args.additional_archive:
+        extra = read_archive(archive, args.fixtures)
+        if index.keys() & extra.keys():
+            parser.error("An additional archive contains trials already in the report")
+        index.update(extra)
+    if set(args.exclude_case) - {key[0] for key in index}:
+        parser.error("Unknown excluded case ID")
+    index = {key: row for key, row in index.items() if key[0] not in args.exclude_case}
+    result = summarize(index, args.layouts)
+    if args.exclude_case:
+        result["excluded_cases"] = sorted(set(args.exclude_case))
     rendered = json.dumps(result, indent=2, sort_keys=True) + "\n"
     if args.output is None:
         print(rendered, end="")

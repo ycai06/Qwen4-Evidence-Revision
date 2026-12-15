@@ -1,0 +1,111 @@
+{
+  "layouts": [
+    "forward"
+  ],
+  "methods": {
+    "adapter": {
+      "gains": [],
+      "strict": 4,
+      "sufficient": 4,
+      "total": 8
+    },
+    "base": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        }
+      ],
+      "strict": 2,
+      "sufficient": 3,
+      "total": 8
+    },
+    "checklist": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 8
+    },
+    "checklist-capped": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        }
+      ],
+      "strict": 3,
+      "sufficient": 4,
+      "total": 8
+    },
+    "checklist-encoded": {
+      "gains": [],
+      "strict": 1,
+      "sufficient": 1,
+      "total": 8
+    },
+    "checklist-high": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        }
+      ],
+      "strict": 5,
+      "sufficient": 6,
+      "total": 8
+    },
+    "checklist-low": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        }
+      ],
+      "strict": 1,
+      "sufficient": 2,
+      "total": 8
+    },
+    "extract": {
+      "gains": [],
+      "strict": 7,
+      "sufficient": 7,
+      "total": 8
+    },
+    "gated": {
+      "gains": [],
+      "strict": 7,
+      "sufficient": 7,
+      "total": 8
+    },
+    "gated-anchored": {
+      "gains": [],
+      "strict": 8,
+      "sufficient": 8,
+      "total": 8
+    },
+    "gated-described": {
+      "gains": [],
+      "strict": 8,
+      "sufficient": 8,
+      "total": 8
+    },
+    "gated-unique": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 8
+    },
+    "lexical": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 8
+    },
+    "typed": {
+      "gains": [],
+      "strict": 8,
+      "sufficient": 8,
+      "total": 8
+    }
+  }
+}

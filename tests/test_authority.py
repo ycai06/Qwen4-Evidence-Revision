@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from authority import assess, resolve
 from authority_audit import prepare_history
-from authority_extract import candidates, extract_assessment
+from authority_extract import anchored_candidates, candidates, extract_assessment
 from review import run
 
 
@@ -160,6 +160,14 @@ class AuthorityTests(unittest.TestCase):
                 {"reader"},
             )
 
+    def test_explicit_null_recorded_cutoff_is_rejected(self):
+        spec = policy(
+            record("recent", "probe", 7, {"writer": "3.40"}, observed_revision=7)
+        )
+        spec["authority"]["known_by"] = None
+        with self.assertRaisesRegex(ValueError, "known_by"):
+            assess(spec, {"p", "s", "recent"})
+
     def test_fixtures_match_human_annotations_under_record_permutation(self):
         for path in ("data/authority-audit.json", "data/authority-transfer.json"):
             for item in json.loads(Path(path).read_text()):
@@ -274,6 +282,28 @@ class ExtractionTests(unittest.TestCase):
                 generate=lambda *args, **kw: ('{"v1":9,"v2":2}', {}, "stop"),
             )
 
+    def test_incomplete_or_duplicate_extractor_response_is_rejected(self):
+        for raw, finish in (
+            (None, "length"),
+            ('{"v1":2,"v2":1}', "length"),
+            ('{"v1":0,"v1":2,"v2":1}', "stop"),
+        ):
+            with self.subTest(raw=raw, finish=finish):
+                with self.assertRaises(ValueError):
+                    extract_assessment(
+                        self.spec,
+                        self.packet,
+                        "",
+                        generate=lambda *args, **kw: (raw, {}, finish),
+                    )
+
+    def test_grouped_integer_is_extracted_as_a_single_span(self):
+        text = "Quota observed as 1,025."
+        self.assertEqual(
+            [(1025, "1,025")],
+            [(item["value"], item["literal"]) for item in candidates(text, int)],
+        )
+
     def test_literal_candidates_do_not_match_substrings_of_a_version(self):
         value = "C# 10 not 11.2.0. The next one is v18."
         self.assertEqual(
@@ -290,6 +320,24 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(
             ["3.4.2"], [item["value"] for item in candidates(text, "version")]
         )
+
+    def test_aliases_keep_version_literals_in_field_specific_clauses(self):
+        text = "The installer reads Compose 2.20.3. Playback reads 2.16.0; 2.20.3 was the installer's binary."
+        self.assertEqual(
+            ["2.20.3", "2.20.3"],
+            [
+                item["value"]
+                for item in anchored_candidates(text, "version", ["installer"])
+            ],
+        )
+        self.assertEqual(
+            ["2.16.0"],
+            [
+                item["value"]
+                for item in anchored_candidates(text, "version", ["playback"])
+            ],
+        )
+        self.assertEqual([], anchored_candidates(text, "version", ["build-workflow"]))
 
     def test_review_uses_trusted_envelopes_and_preserves_priors_for_old_cli(self):
         spec = dict(

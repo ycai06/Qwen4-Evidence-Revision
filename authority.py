@@ -14,6 +14,7 @@ FIELDS = {
     "withdraws",
 }
 REQUIRED = {"id", "issuer", "scope", "revision", "facts"}
+LEDGER_FIELDS = {"scope", "as_of", "known_by", "ranks", "records"}
 
 
 def precedes(prior, record):
@@ -41,13 +42,15 @@ def resolve(ledger, valid_ids, required_fields):
     """
     if not isinstance(ledger, dict):
         raise ValueError("authority must be a JSON object")
+    if ledger.keys() - LEDGER_FIELDS:
+        raise ValueError("Authority ledger contains unrecognized metadata fields")
     scope, as_of, ranks, records = (
         ledger.get(key) for key in ("scope", "as_of", "ranks", "records")
     )
     if not isinstance(scope, str) or not scope or type(as_of) is not int or as_of < 0:
         raise ValueError("Specify a nonempty scope and nonnegative as_of revision")
     known_by = ledger.get("known_by")
-    if known_by is not None and (type(known_by) is not int or known_by < 0):
+    if "known_by" in ledger and (type(known_by) is not int or known_by < 0):
         raise ValueError("known_by must be a nonnegative recorded revision")
     if not isinstance(ranks, dict) or not isinstance(records, list):
         raise ValueError("Specify field authority ranks and a list of records")

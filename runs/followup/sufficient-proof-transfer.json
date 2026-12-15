@@ -1,0 +1,119 @@
+{
+  "layouts": [
+    "forward",
+    "reverse",
+    "rotated"
+  ],
+  "methods": {
+    "adapter": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "reverse"
+        },
+        {
+          "id": "node-poller",
+          "layout": "rotated"
+        }
+      ],
+      "strict": 6,
+      "sufficient": 8,
+      "total": 24
+    },
+    "base": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        },
+        {
+          "id": "node-poller",
+          "layout": "reverse"
+        },
+        {
+          "id": "node-poller",
+          "layout": "rotated"
+        }
+      ],
+      "strict": 4,
+      "sufficient": 7,
+      "total": 24
+    },
+    "checklist": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 24
+    },
+    "checklist-encoded": {
+      "gains": [],
+      "strict": 1,
+      "sufficient": 1,
+      "total": 8
+    },
+    "checklist-high": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        }
+      ],
+      "strict": 3,
+      "sufficient": 4,
+      "total": 4
+    },
+    "checklist-low": {
+      "gains": [
+        {
+          "id": "node-poller",
+          "layout": "forward"
+        }
+      ],
+      "strict": 1,
+      "sufficient": 2,
+      "total": 8
+    },
+    "extract": {
+      "gains": [],
+      "strict": 20,
+      "sufficient": 20,
+      "total": 24
+    },
+    "gated": {
+      "gains": [],
+      "strict": 21,
+      "sufficient": 21,
+      "total": 24
+    },
+    "gated-anchored": {
+      "gains": [],
+      "strict": 16,
+      "sufficient": 16,
+      "total": 16
+    },
+    "gated-described": {
+      "gains": [],
+      "strict": 16,
+      "sufficient": 16,
+      "total": 16
+    },
+    "gated-unique": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 24
+    },
+    "lexical": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 24
+    },
+    "typed": {
+      "gains": [],
+      "strict": 24,
+      "sufficient": 24,
+      "total": 24
+    }
+  }
+}

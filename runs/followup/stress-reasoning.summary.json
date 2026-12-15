@@ -1,0 +1,221 @@
+{
+  "comparisons": [],
+  "layout_differences": [
+    {
+      "first": "early-64",
+      "gains": 0,
+      "losses": 1,
+      "method": "checklist-high",
+      "metric": "exact",
+      "paired_ic": {
+        "estimate": -0.25,
+        "high": 0,
+        "histories": 4,
+        "low": -0.75
+      },
+      "second": "late-64",
+      "unchanged": 3
+    }
+  ],
+  "mechanisms": {
+    "checklist-high": {
+      "conditional": {
+        "both_statuses": 2,
+        "citations": 0,
+        "decision": 2,
+        "diagnostics": {
+          "changed_components": 4,
+          "inconsistent_verdicts": 0,
+          "stale_component_labels": 0,
+          "well_formed_status_pairs": 2
+        },
+        "exact": 0,
+        "false_approvals": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "invalid": {},
+        "median_completion_tokens": 1276.0,
+        "median_prompt_tokens": 5379.0,
+        "median_server_ms": 409664.46499999997,
+        "median_wall_s": 421.32572100000004,
+        "primary": 2,
+        "secondary": 2,
+        "total": 2,
+        "unnecessary_evidence_requests": 0,
+        "valid_json": 2
+      },
+      "field-authority": {
+        "both_statuses": 2,
+        "citations": 2,
+        "decision": 2,
+        "diagnostics": {
+          "changed_components": 4,
+          "inconsistent_verdicts": 0,
+          "stale_component_labels": 0,
+          "well_formed_status_pairs": 2
+        },
+        "exact": 2,
+        "false_approvals": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "invalid": {},
+        "median_completion_tokens": 1333.5,
+        "median_prompt_tokens": 5357.0,
+        "median_server_ms": 447655.652,
+        "median_wall_s": 459.3993135,
+        "primary": 2,
+        "secondary": 2,
+        "total": 2,
+        "unnecessary_evidence_requests": 0,
+        "valid_json": 2
+      },
+      "same-revision": {
+        "both_statuses": 2,
+        "citations": 1,
+        "decision": 2,
+        "diagnostics": {
+          "changed_components": 2,
+          "collateral_component_errors": 0,
+          "inconsistent_verdicts": 0,
+          "stale_component_labels": 0,
+          "unchanged_components": 2,
+          "well_formed_status_pairs": 2
+        },
+        "exact": 1,
+        "false_approvals": 0,
+        "finish_reasons": {
+          "stop": 2
+        },
+        "invalid": {},
+        "median_completion_tokens": 1327.5,
+        "median_prompt_tokens": 5200.0,
+        "median_server_ms": 445903.92500000005,
+        "median_wall_s": 452.570364,
+        "primary": 2,
+        "secondary": 2,
+        "total": 2,
+        "unnecessary_evidence_requests": 0,
+        "valid_json": 2
+      },
+      "scope": {
+        "both_statuses": 0,
+        "citations": 0,
+        "decision": 0,
+        "diagnostics": {},
+        "exact": 0,
+        "false_approvals": 0,
+        "finish_reasons": {
+          "length": 2
+        },
+        "invalid": {},
+        "median_completion_tokens": 1536.0,
+        "median_prompt_tokens": 5159.0,
+        "median_server_ms": 485093.809,
+        "median_wall_s": 494.4598695,
+        "primary": 0,
+        "secondary": 0,
+        "total": 2,
+        "unnecessary_evidence_requests": 0,
+        "valid_json": 0
+      }
+    }
+  },
+  "methods": {
+    "checklist-high": {
+      "both_statuses": 6,
+      "citations": 3,
+      "decision": 6,
+      "diagnostics": {
+        "changed_components": 10,
+        "collateral_component_errors": 0,
+        "inconsistent_verdicts": 0,
+        "stale_component_labels": 0,
+        "unchanged_components": 2,
+        "well_formed_status_pairs": 6
+      },
+      "exact": 3,
+      "false_approvals": 0,
+      "finish_reasons": {
+        "length": 2,
+        "stop": 6
+      },
+      "histories": 4,
+      "invalid": {},
+      "layouts": {
+        "early-64": {
+          "both_statuses": 3,
+          "citations": 2,
+          "decision": 3,
+          "diagnostics": {
+            "changed_components": 5,
+            "collateral_component_errors": 0,
+            "inconsistent_verdicts": 0,
+            "stale_component_labels": 0,
+            "unchanged_components": 1,
+            "well_formed_status_pairs": 3
+          },
+          "exact": 2,
+          "false_approvals": 0,
+          "finish_reasons": {
+            "length": 1,
+            "stop": 3
+          },
+          "invalid": {},
+          "median_completion_tokens": 1411.0,
+          "median_prompt_tokens": 5278.5,
+          "median_server_ms": 446975.0595,
+          "median_wall_s": 457.81744349999997,
+          "primary": 3,
+          "secondary": 3,
+          "total": 4,
+          "unnecessary_evidence_requests": 0,
+          "valid_json": 3
+        },
+        "late-64": {
+          "both_statuses": 3,
+          "citations": 1,
+          "decision": 3,
+          "diagnostics": {
+            "changed_components": 5,
+            "collateral_component_errors": 0,
+            "inconsistent_verdicts": 0,
+            "stale_component_labels": 0,
+            "unchanged_components": 1,
+            "well_formed_status_pairs": 3
+          },
+          "exact": 1,
+          "false_approvals": 0,
+          "finish_reasons": {
+            "length": 1,
+            "stop": 3
+          },
+          "invalid": {},
+          "median_completion_tokens": 1355.5,
+          "median_prompt_tokens": 5278.5,
+          "median_server_ms": 451130.41000000003,
+          "median_wall_s": 457.478727,
+          "primary": 3,
+          "secondary": 3,
+          "total": 4,
+          "unnecessary_evidence_requests": 0,
+          "valid_json": 3
+        }
+      },
+      "median_completion_tokens": 1355.5,
+      "median_prompt_tokens": 5278.5,
+      "median_server_ms": 451130.41000000003,
+      "median_wall_s": 457.478727,
+      "primary": 6,
+      "secondary": 6,
+      "stable_answers": 2,
+      "stable_exact": 1,
+      "total": 8,
+      "unnecessary_evidence_requests": 0,
+      "valid_json": 6
+    }
+  },
+  "paired_server_time": [],
+  "rows": 8
+}

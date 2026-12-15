@@ -1,0 +1,63 @@
+{
+  "layouts": [
+    "forward",
+    "reverse",
+    "rotated"
+  ],
+  "methods": {
+    "adapter": {
+      "gains": [],
+      "strict": 7,
+      "sufficient": 7,
+      "total": 36
+    },
+    "base": {
+      "gains": [],
+      "strict": 6,
+      "sufficient": 6,
+      "total": 36
+    },
+    "checklist": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 36
+    },
+    "extract": {
+      "gains": [],
+      "strict": 16,
+      "sufficient": 16,
+      "total": 36
+    },
+    "gated": {
+      "gains": [],
+      "strict": 33,
+      "sufficient": 33,
+      "total": 36
+    },
+    "gated-described": {
+      "gains": [],
+      "strict": 24,
+      "sufficient": 24,
+      "total": 24
+    },
+    "gated-unique": {
+      "gains": [],
+      "strict": 6,
+      "sufficient": 6,
+      "total": 36
+    },
+    "lexical": {
+      "gains": [],
+      "strict": 0,
+      "sufficient": 0,
+      "total": 36
+    },
+    "typed": {
+      "gains": [],
+      "strict": 36,
+      "sufficient": 36,
+      "total": 36
+    }
+  }
+}

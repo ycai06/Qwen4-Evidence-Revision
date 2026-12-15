@@ -1,0 +1,40 @@
+{
+  "errors": {
+    "quote-governing-only": {},
+    "quote-normalized": {
+      "Extraction omitted a required observation": 8
+    }
+  },
+  "paired": [
+    {
+      "baseline": "extract",
+      "gains": 12,
+      "intervention": "quote-normalized",
+      "losses": 0,
+      "matched_trials": 36,
+      "metric": "exact",
+      "unchanged": 24,
+      "within_history_ic": {
+        "estimate": 0.3333333333333333,
+        "high": 0.5833333333333334,
+        "histories": 12,
+        "low": 0.1111111111111111
+      }
+    },
+    {
+      "baseline": "extract",
+      "gains": 20,
+      "intervention": "quote-governing-only",
+      "losses": 0,
+      "matched_trials": 36,
+      "metric": "exact",
+      "unchanged": 16,
+      "within_history_ic": {
+        "estimate": 0.5555555555555556,
+        "high": 0.7777777777777778,
+        "histories": 12,
+        "low": 0.3333333333333333
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "archive_finalized_at": "2026-12-15T01:42:00-08:00",
+  "archived_trials": 1090,
+  "archives": {
+    "audit.jsonl": {
+      "sha256": "2adb350537b90a63769b9af77d911df3ac1e5a37407eb367762c51daa5888f0c",
+      "trials": 408
+    },
+    "kotlin-correction.jsonl": {
+      "sha256": "45d64402dffaccc9e060bf1488c18842ae0df6778e1d4fc4fddba929772be8bf",
+      "trials": 18
+    },
+    "reasoning-extra.jsonl": {
+      "sha256": "425f2467e41d260f16f942bf2301ef5c34ec79c54d4acb8e7e8c63ea54128f53",
+      "trials": 12
+    },
+    "replay.jsonl": {
+      "sha256": "c4f5cb3d1f4781b778179ee4ab252727161c97b35088c22545c8f98608b5669f",
+      "trials": 60
+    },
+    "selection-transfer.jsonl": {
+      "sha256": "65799a58afcfe3fbfa32bb9b5e1718e50e0b9989068a91978cc8dc43956351e1",
+      "trials": 16
+    },
+    "stress-audit.jsonl": {
+      "sha256": "6fc1c3a39a64aaea1cd87502a5dd467620ec1ee45f3cd33177fd310f7a4cb813",
+      "trials": 124
+    },
+    "stress-reasoning.jsonl": {
+      "sha256": "dbd808874d08854b16bbadb0321dccd92f2411f1693a9128a948cf6555e7f7a0",
+      "trials": 8
+    },
+    "stress-transfer.jsonl": {
+      "sha256": "b14dc963ae627962979e1daed3357ce77f92e48bdd06d0ff6a9cb97f760646ac",
+      "trials": 112
+    },
+    "transfer.jsonl": {
+      "sha256": "9aba4b77a633b56623f68719e99084803c7b4811a0e9619e809a85630225c7bf",
+      "trials": 332
+    }
+  },
+  "local_completion_tokens": 79401,
+  "local_model_responses": 703,
+  "local_prompt_tokens": 720640,
+  "runpod_usd": 0,
+  "study_started_at": "2026-12-14T15:49:54-08:00"
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "kotlin-artifacts",
+    "scope": "store",
+    "as_of": 8,
+    "mechanism": "same-revision",
+    "plan": "The validator uses stable sealed interfaces. The query compiler must accept stable open-ended range syntax. Check the language features themselves. The stability of the open-ended range library API is outside this requirement.",
+    "rules": {
+      "primary": {
+        "feature": "sealed interfaces",
+        "condition": {
+          "field": "validator",
+          "at_least": "1.5"
+        },
+        "url": "https://kotlinlang.org/docs/whatsnew15.html",
+        "text": "Kotlin 1.5 supports sealed interfaces."
+      },
+      "secondary": {
+        "feature": "stable open-ended range operator",
+        "condition": {
+          "field": "query",
+          "at_least": "1.8"
+        },
+        "url": "https://kotlinlang.org/docs/whatsnew19.html#stable-operator-for-open-ended-ranges",
+        "text": "Kotlin made the ..< language operator stable in 1.8.0. The corresponding standard library API became stable in 1.9.0."
+      }
+    },
+    "initial": [
+      {
+        "id": "stamped",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "store",
+        "text": "Validator compiler 1.9.22; query compiler 1.8.20.",
+        "facts": {
+          "validator": "1.9.22",
+          "query": "1.8.20"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "node-z",
+        "issuer": "east",
+        "revision": 6,
+        "scope": "store",
+        "text": "The validator compiler is 1.4.32 and the query compiler is 1.9.10.",
+        "facts": {
+          "validator": "1.4.32",
+          "query": "1.9.10"
+        }
+      },
+      {
+        "id": "node-y",
+        "issuer": "west",
+        "revision": 6,
+        "scope": "store",
+        "text": "The validator compiler is 1.5.31 and the query compiler is 1.9.22.",
+        "facts": {
+          "validator": "1.5.31",
+          "query": "1.9.22"
+        }
+      },
+      {
+        "id": "copy",
+        "issuer": "east",
+        "revision": 7,
+        "scope": "dev",
+        "text": "Dev uses 1.9.22 for each.",
+        "facts": {
+          "validator": "1.9.22",
+          "query": "1.9.22"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "stamped"
+      ],
+      [
+        "stamped"
+      ]
+    ],
+    "after": [
+      "unknown",
+      "yes",
+      [
+        "node-z",
+        "node-y"
+      ],
+      [
+        "node-z",
+        "node-y"
+      ]
+    ],
+    "ranks": {}
+  }
+]

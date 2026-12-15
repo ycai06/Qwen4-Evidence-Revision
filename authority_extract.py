@@ -46,12 +46,14 @@ def candidates(text, kind):
     left, right = BOUNDARY_LEFT, BOUNDARY_RIGHT
     if kind == "version":
         pattern = DOTTED
-        left = r"(?<![\w.+-])"
-        right = r"(?!\w|\.\w|[-+]\w)"
+        left = r"(?<![\w.+-])(?<!\d[/,])"
+        right = r"(?!\w|\.\w|[-+]\w|[/,]\d)"
     elif kind is bool:
         pattern = r"(?i:true|false)"
     elif kind is int:
-        pattern = r"[+-]?\d+"
+        pattern = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)"
+        left = r"(?<![\w.+-])(?<!\d[/,])"
+        right = r"(?!\w|\.\d|[/,]\d)"
     else:
         # Text equality needs an explicit quoted literal or a conventional on/off switch.
         pattern = r'"(?:[^"\\]|\\.)*"|(?i:on|off)'
@@ -61,7 +63,7 @@ def candidates(text, kind):
         if kind is bool:
             value = literal.lower() == "true"
         elif kind is int:
-            value = int(literal)
+            value = int(literal.replace(",", ""))
         elif kind is str and literal.startswith('"'):
             try:
                 value = json.loads(literal)
@@ -106,12 +108,39 @@ def structured_placeholders(policy):
     return dict(rules=policy.get("rules"), authority=envelope | {"records": typed})
 
 
-def choices_for(provenance, packet, kinds):
+def anchored_candidates(text, kind, aliases):
+    options = candidates(text, kind)
+    if not aliases:
+        return options
+    anchor = re.compile(
+        r"(?<!\w)(?:" + "|".join(re.escape(alias) for alias in aliases) + r")(?!\w)",
+        re.IGNORECASE,
+    )
+    boundaries = [
+        0,
+        *(match.end() for match in re.finditer(r"(?<=[.!?])\s+|[;\n]", text)),
+        len(text),
+    ]
+    spans = [
+        (left, right)
+        for left, right in zip(boundaries, boundaries[1:])
+        if anchor.search(text, left, right)
+    ]
+    return [
+        option
+        for option in options
+        if any(
+            left <= option["start"] < option["end"] <= right for left, right in spans
+        )
+    ]
+
+
+def choices_for(provenance, packet, kinds, aliases):
     tasks = {}
     for field, evidence in provenance.items():
         for identifier in evidence["selected"]:
             source = packet[identifier]
-            options = candidates(source, kinds[field])
+            options = anchored_candidates(source, kinds[field], aliases.get(field))
             tasks[f"v{len(tasks) + 1}"] = (field, identifier, options)
     return tasks
 
@@ -169,6 +198,13 @@ def apply_choices(choices, tasks, policy):
     return extractions
 
 
+def unique_payload_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("The extractor returned duplicate candidate keys")
+    return result
+
+
 def extract_assessment(policy, packet, endpoint, *, generate=complete):
     """Leave a governing field unknown when its attestation cannot be extracted."""
     typed = structured_placeholders(policy)
@@ -182,7 +218,21 @@ def extract_assessment(policy, packet, endpoint, *, generate=complete):
         raise ValueError(
             "Field descriptions must name predicate fields and give nonempty text"
         )
-    tasks = choices_for(provenance, packet, kinds)
+    aliases = policy.get("field_aliases", {})
+    if not isinstance(aliases, dict) or any(
+        field not in kinds
+        or not isinstance(labels, list)
+        or not labels
+        or any(
+            not isinstance(label, str) or not label.strip() or label != label.strip()
+            for label in labels
+        )
+        for field, labels in aliases.items()
+    ):
+        raise ValueError(
+            "Field aliases must be lists of nonempty literal aliases for predicate fields"
+        )
+    tasks = choices_for(provenance, packet, kinds, aliases)
     active = {name: item for name, item in tasks.items() if item[2]}
     choices = dict.fromkeys(tasks, 0)
     usage = dict(prompt_tokens=0, completion_tokens=0, total_tokens=0)
@@ -201,7 +251,11 @@ def extract_assessment(policy, packet, endpoint, *, generate=complete):
             budget=max(128, min(1024, 16 * len(active))),
             cache_prompt=False,
         )
-        parsed = json.loads(raw)
+        if finish != "stop" or not isinstance(raw, str):
+            raise ValueError(
+                "The extractor did not return a complete candidate selection"
+            )
+        parsed = json.loads(raw, object_pairs_hook=unique_payload_keys)
         if not isinstance(parsed, dict) or set(parsed) != set(active):
             raise ValueError("The extractor did not resolve each requested field")
         choices.update(parsed)

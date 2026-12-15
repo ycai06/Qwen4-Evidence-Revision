@@ -7,6 +7,7 @@ import random
 import re
 import time
 from collections import Counter
+from functools import partial
 from pathlib import Path
 from urllib.error import URLError
 
@@ -25,8 +26,10 @@ EXPLORATORY_METHODS = (
     "checklist-encoded",
     "checklist-low",
     "checklist-high",
+    "checklist-capped",
     "gated-unique",
     "gated-described",
+    "gated-anchored",
 )
 LAYOUTS = ("forward", "reverse", "rotated", "fresh")
 EXPLORATORY_LAYOUTS = ("neutral", "incident", "hindsight", *STRESS_LAYOUTS)
@@ -331,6 +334,27 @@ def score_response(raw, case):
     return metrics
 
 
+def extraction_policy(case):
+    records = case["records"]
+    envelopes = [
+        {key: value for key, value in r.items() if key not in {"text", "facts"}}
+        | {"fields": sorted(r["facts"])}
+        for r in records
+    ]
+    policy = dict(
+        rules=case["rules"], authority=case["ledger"] | {"records": envelopes}
+    )
+    packet = {record["id"]: record["text"] for record in records}
+    packet.update(
+        {
+            identifier: "Release rule"
+            for identifier in case["evidence_ids"]
+            if identifier not in packet
+        }
+    )
+    return policy, packet
+
+
 def evaluate(case, method, endpoint, lora):
     records = case["records"]
     valid_ids = case["evidence_ids"]
@@ -358,18 +382,9 @@ def evaluate(case, method, endpoint, lora):
             )
             raw, usage = json.dumps(selected["assessment"]), selected["usage"]
             details["provenance"] = selected["provenance"]
-        elif method in {"gated", "gated-unique", "gated-described"}:
-            envelopes = [
-                {key: value for key, value in r.items() if key not in {"text", "facts"}}
-                | {"fields": sorted(r["facts"])}
-                for r in records
-            ]
-            policy = dict(
-                rules=case["rules"], authority=case["ledger"] | {"records": envelopes}
-            )
-            packet = {r["id"]: r["text"] for r in records}
-            packet.update({i: "Release rule" for i in valid_ids if i not in packet})
-            if method == "gated-described":
+        elif method in {"gated", "gated-unique", "gated-described", "gated-anchored"}:
+            policy, packet = extraction_policy(case)
+            if method in {"gated-described", "gated-anchored"}:
                 annotations = (
                     ROOT / "data/authority-field-descriptions.json"
                 ).read_bytes()
@@ -378,8 +393,14 @@ def evaluate(case, method, endpoint, lora):
                 details["field_descriptions_sha256"] = hashlib.sha256(
                     annotations
                 ).hexdigest()
-            strategy = {"generate": None} if method == "gated-unique" else {}
-            result = extract_assessment(policy, packet, endpoint, **strategy)
+            if method == "gated-anchored":
+                aliases = (ROOT / "data/authority-field-aliases.json").read_bytes()
+                policy["field_aliases"] = json.loads(aliases)[key]
+                details["field_aliases_sha256"] = hashlib.sha256(aliases).hexdigest()
+            generator = (
+                None if method == "gated-unique" else partial(complete, timeout=720)
+            )
+            result = extract_assessment(policy, packet, endpoint, generate=generator)
             raw, usage, finish = (
                 json.dumps(result["assessment"]),
                 result["usage"],
@@ -423,10 +444,15 @@ def evaluate(case, method, endpoint, lora):
                     "\nEquivalent machine-readable capability predicates: "
                     + json.dumps(case["rules"], sort_keys=True)
                 )
-            effort = {"checklist-low": "low", "checklist-high": "high"}.get(
-                method, "off"
-            )
+            effort = {
+                "checklist-low": "low",
+                "checklist-high": "high",
+                "checklist-capped": "high",
+            }.get(method, "off")
             budget = {"off": 512, "low": 1024, "high": 1536}[effort]
+            thinking_budget = None
+            if method == "checklist-capped":
+                budget, thinking_budget = 768, 512
             raw, usage, finish = complete(
                 endpoint,
                 messages,
@@ -435,6 +461,7 @@ def evaluate(case, method, endpoint, lora):
                 lora=lora,
                 cache_prompt=False,
                 effort=effort,
+                thinking_budget_tokens=thinking_budget,
                 timeout=720,
             )
     except (TypeError, ValueError) as exc:
@@ -495,11 +522,13 @@ def main():
         if args.max_new < 1:
             parser.error("--max-new must be positive")
         jobs = jobs[: args.max_new]
-    index = (
-        adapters(args.endpoint)["scope-diverse"]
-        if any(m == "adapter" for _, m in jobs)
-        else None
-    )
+    index = None
+    if any(method == "adapter" for _, method in jobs):
+        index = adapters(args.endpoint).get("scope-diverse")
+        if index is None:
+            parser.error(
+                "The adapter method needs the scope-diverse GGUF loaded in llama-server"
+            )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     counts = Counter()
     with args.output.open("a") as stream:

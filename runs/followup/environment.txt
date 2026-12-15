@@ -1,0 +1,16 @@
+2026-12-15T00:05:51+00:00
+Python 3.14.4
+version: 1.1.1-dev (build 12977, commit 1579b0254)
+built with GNU 13.3.0 for Linux x86_64
+NVIDIA GeForce RTX 5080, 595.112.07, 16303 MiB
+CPU(s): 24
+Model name: Intel(R) Core(TM) Ultra 9 285K
+CPU(s) scaling MHz: 96%
+MemTotal:       63889776 kB
+Profile: context=20480 fit_target=2304 parallel=1 threads=8 threads_batch=12
+a7c198a43167f9bdc7f34a1e7424755135f619788bf4046066fd5c2475ce1198  llama-server
+df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6  ./Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  ./Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+fd64c779bd3e41d541c19b86ccdefeb69ec2454a67ab011794734fd999f48f21  pilot-v1.gguf
+2803102d199d8dbdd8139ce754ffe059e6aebec617bf2def0cea180ffdc217a8  scope-diverse.gguf
+556b319882cd7d7f994d798047e24c604d242a2b641fa05a06dfdce57aefd729  format-control.gguf
