@@ -1,0 +1,102 @@
+{
+  "initial": "The library build must accept let-else and the helper build must provide std::sync::OnceLock. Use supported stable features. The helper build has its own compiler.\nReview scope release through revision 8 inclusive. Only the target scope applies. Compare authority independently for each mentioned field. Use the highest-ranked issuer for that field, then the largest revision number at that rank. Unlisted issuers are nonbinding. A withdrawal eliminates only its named field observation. If eligible observers tie, keep all their values and cite them all. Return unknown only when an applicable condition cannot be settled from surviving evidence. A field omitted from a report is unchanged. Authority ranks (larger is stronger): helper: east=3, probe=3, west=3, inventory=1, registry=1; library: east=3, probe=3, west=3, inventory=1, registry=1\n[ref-908] Primary checks let-else. Rust 1.65 stabilizes let-else statements.\n[ref-850] Secondary checks OnceLock. OnceLock is stabilized in Rust 1.70.\n[ref-747] Issuer probe, scope release, revision 4. Reported fields: helper, library. Withdrawals: none. Rustc from the library job was 1.68.2 and rustc from the helper job was reported as 1.72.1.\nAssess both capabilities from this packet.",
+  "previous_assessment": {
+    "primary": "yes",
+    "secondary": "yes",
+    "decision": "proceed",
+    "primary_sources": [
+      "ref-747",
+      "ref-908"
+    ],
+    "secondary_sources": [
+      "ref-747",
+      "ref-850"
+    ]
+  },
+  "update": "New records are listed below in display order.\n[ref-480] Issuer probe, scope release, revision 6. Reported fields: none. Withdrawals: helper from ref-747. Withdraw the helper version in [ref-747]; it came from a different runner. The library measurement stands. There is no replacement measurement.\n[ref-229] Issuer forecast, scope release, revision 8. Reported fields: helper, library. Withdrawals: none. The ticket asks for Rust 1.71.1 in the helper and 1.66.0 in the library.\n[ref-778] Issuer probe, scope nightly, revision 8. Reported fields: helper. Withdrawals: none. The nightly helper runs 1.72.1.\nReassess both capabilities through the specified revision.",
+  "authority_policy": {
+    "authority": {
+      "scope": "release",
+      "as_of": 8,
+      "ranks": {
+        "helper": {
+          "probe": 3,
+          "east": 3,
+          "west": 3,
+          "inventory": 1,
+          "registry": 1
+        },
+        "library": {
+          "probe": 3,
+          "east": 3,
+          "west": 3,
+          "inventory": 1,
+          "registry": 1
+        }
+      },
+      "records": [
+        {
+          "id": "ref-747",
+          "issuer": "probe",
+          "revision": 4,
+          "scope": "release",
+          "facts": {
+            "library": "1.68.2",
+            "helper": "1.72.1"
+          }
+        },
+        {
+          "id": "ref-480",
+          "issuer": "probe",
+          "revision": 6,
+          "scope": "release",
+          "facts": {},
+          "withdraws": {
+            "helper": [
+              "ref-747"
+            ]
+          }
+        },
+        {
+          "id": "ref-229",
+          "issuer": "forecast",
+          "revision": 8,
+          "scope": "release",
+          "facts": {
+            "library": "1.66.0",
+            "helper": "1.71.1"
+          }
+        },
+        {
+          "id": "ref-778",
+          "issuer": "probe",
+          "revision": 8,
+          "scope": "nightly",
+          "facts": {
+            "helper": "1.72.1"
+          }
+        }
+      ]
+    },
+    "rules": {
+      "primary": {
+        "condition": {
+          "field": "library",
+          "at_least": "1.65"
+        },
+        "sources": [
+          "ref-908"
+        ]
+      },
+      "secondary": {
+        "condition": {
+          "field": "helper",
+          "at_least": "1.70"
+        },
+        "sources": [
+          "ref-850"
+        ]
+      }
+    }
+  }
+}

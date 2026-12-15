@@ -1,0 +1,788 @@
+[
+  {
+    "id": "sqlite-kiosk-replay",
+    "scope": "kiosk",
+    "as_of": 8,
+    "mechanism": "dual-cutoff",
+    "plan": "The kiosk uses separate writer and reader processes. Check whether the writer can use STRICT tables and the reader can issue UPDATE RETURNING; only native supported syntax counts.",
+    "rules": {
+      "primary": {
+        "feature": "STRICT tables",
+        "condition": {
+          "field": "writer",
+          "at_least": "3.37"
+        },
+        "url": "https://www.sqlite.org/stricttables.html",
+        "text": "Native STRICT tables are available from SQLite 3.37.0."
+      },
+      "secondary": {
+        "feature": "UPDATE RETURNING",
+        "condition": {
+          "field": "reader",
+          "at_least": "3.35"
+        },
+        "url": "https://www.sqlite.org/lang_returning.html",
+        "text": "SQLite supports RETURNING beginning with 3.35.0."
+      }
+    },
+    "initial": [
+      {
+        "id": "baseline",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "kiosk",
+        "text": "Library probe loaded 3.41.2 in the writer and 3.34.1 in the reader.",
+        "facts": {
+          "writer": "3.41.2",
+          "reader": "3.34.1"
+        },
+        "observed_revision": 3
+      }
+    ],
+    "update": [
+      {
+        "id": "mine",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "kiosk",
+        "text": "Writer process after the image rebuild loads 3.36.0. This probe did not reach the reader.",
+        "facts": {
+          "writer": "3.36.0"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "warehouse",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "warehouse",
+        "text": "The warehouse writer and reader both load 3.43.0.",
+        "facts": {
+          "writer": "3.43.0",
+          "reader": "3.43.0"
+        },
+        "observed_revision": 7
+      },
+      {
+        "id": "rollout",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "kiosk",
+        "text": "The proposed kiosk rollout would use 3.43.0 in both processes.",
+        "facts": {
+          "writer": "3.43.0",
+          "reader": "3.43.0"
+        },
+        "observed_revision": 8
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "baseline"
+      ],
+      [
+        "baseline"
+      ]
+    ],
+    "after": [
+      "no",
+      "no",
+      [
+        "mine"
+      ],
+      [
+        "baseline"
+      ]
+    ],
+    "ranks": {},
+    "replay": {
+      "incident": {
+        "known_by": 5,
+        "after": [
+          "yes",
+          "no",
+          [
+            "baseline"
+          ],
+          [
+            "baseline"
+          ]
+        ]
+      },
+      "hindsight": {
+        "known_by": 8,
+        "after": [
+          "no",
+          "no",
+          [
+            "mine"
+          ],
+          [
+            "baseline"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "rust-tools-replay",
+    "scope": "release",
+    "as_of": 8,
+    "mechanism": "dual-cutoff",
+    "plan": "The library build must accept let-else and the helper build must provide std::sync::OnceLock. Use supported stable features. The helper build has its own compiler.",
+    "rules": {
+      "primary": {
+        "feature": "let-else",
+        "condition": {
+          "field": "library",
+          "at_least": "1.65"
+        },
+        "url": "https://blog.rust-lang.org/2022/11/03/Rust-1.65.0/",
+        "text": "Rust 1.65 stabilizes let-else statements."
+      },
+      "secondary": {
+        "feature": "OnceLock",
+        "condition": {
+          "field": "helper",
+          "at_least": "1.70"
+        },
+        "url": "https://blog.rust-lang.org/2023/06/01/Rust-1.70.0/",
+        "text": "OnceLock is stabilized in Rust 1.70."
+      }
+    },
+    "initial": [
+      {
+        "id": "build",
+        "issuer": "probe",
+        "revision": 4,
+        "scope": "release",
+        "text": "Rustc from the library job was 1.68.2 and rustc from the helper job was reported as 1.72.1.",
+        "facts": {
+          "library": "1.68.2",
+          "helper": "1.72.1"
+        },
+        "observed_revision": 4
+      }
+    ],
+    "update": [
+      {
+        "id": "recall",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "release",
+        "text": "Withdraw the helper version in [build]; it came from a different runner. The library measurement stands. There is no replacement measurement.",
+        "facts": {},
+        "withdraws": {
+          "helper": [
+            "build"
+          ]
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "request",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "release",
+        "text": "The ticket asks for Rust 1.71.1 in the helper and 1.66.0 in the library.",
+        "facts": {
+          "library": "1.66.0",
+          "helper": "1.71.1"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "ci",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "nightly",
+        "text": "The nightly helper runs 1.72.1.",
+        "facts": {
+          "helper": "1.72.1"
+        },
+        "observed_revision": 8
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "build"
+      ],
+      [
+        "build"
+      ]
+    ],
+    "after": [
+      "yes",
+      "unknown",
+      [
+        "build"
+      ],
+      [
+        "recall"
+      ]
+    ],
+    "ranks": {},
+    "replay": {
+      "incident": {
+        "known_by": 5,
+        "after": [
+          "yes",
+          "yes",
+          [
+            "build"
+          ],
+          [
+            "build"
+          ]
+        ]
+      },
+      "hindsight": {
+        "known_by": 8,
+        "after": [
+          "yes",
+          "unknown",
+          [
+            "build"
+          ],
+          [
+            "recall"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "java-ledger-replay",
+    "scope": "payments",
+    "as_of": 8,
+    "mechanism": "dual-cutoff",
+    "plan": "The build uses the installed compiler language level with preview disabled. Assess sealed interfaces for the journal library and finalized virtual threads for the settlement job.",
+    "rules": {
+      "primary": {
+        "feature": "sealed interfaces",
+        "condition": {
+          "field": "journal",
+          "at_least": "17"
+        },
+        "url": "https://docs.oracle.com/en/java/javase/21/language/java-language-changes-release.html",
+        "text": "Sealed classes and interfaces became permanent in Java 17."
+      },
+      "secondary": {
+        "feature": "virtual threads",
+        "condition": {
+          "field": "settlement",
+          "at_least": "21"
+        },
+        "url": "https://openjdk.org/jeps/444",
+        "text": "Virtual threads are a final feature in JDK 21."
+      }
+    },
+    "initial": [
+      {
+        "id": "manifest",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "payments",
+        "text": "The journal target is Java 16 and the settlement job runs on Java 21.",
+        "facts": {
+          "journal": "16",
+          "settlement": "21"
+        },
+        "observed_revision": 3
+      }
+    ],
+    "update": [
+      {
+        "id": "drill",
+        "issuer": "probe",
+        "revision": 10,
+        "scope": "payments",
+        "text": "Effective revision 10: journal target becomes Java 22 and settlement JDK becomes 22.",
+        "facts": {
+          "journal": "22",
+          "settlement": "22"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "active",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "payments",
+        "text": "The recorder later corrected the settlement JDK at effective revision 3 to 17 and withdrew that field in [manifest]. Journal target was not touched.",
+        "facts": {
+          "settlement": "17"
+        },
+        "observed_revision": 7,
+        "withdraws": {
+          "settlement": [
+            "manifest"
+          ]
+        }
+      },
+      {
+        "id": "roadmap",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "payments",
+        "text": "A support slide says both jobs will use Java 21.",
+        "facts": {
+          "journal": "21",
+          "settlement": "21"
+        },
+        "observed_revision": 8
+      }
+    ],
+    "before": [
+      "no",
+      "yes",
+      [
+        "manifest"
+      ],
+      [
+        "manifest"
+      ]
+    ],
+    "after": [
+      "no",
+      "no",
+      [
+        "manifest"
+      ],
+      [
+        "active"
+      ]
+    ],
+    "ranks": {},
+    "replay": {
+      "incident": {
+        "known_by": 5,
+        "after": [
+          "no",
+          "yes",
+          [
+            "manifest"
+          ],
+          [
+            "manifest"
+          ]
+        ]
+      },
+      "hindsight": {
+        "known_by": 8,
+        "after": [
+          "no",
+          "no",
+          [
+            "manifest"
+          ],
+          [
+            "active"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "redis-retention-replay",
+    "scope": "public-cache",
+    "as_of": 8,
+    "mechanism": "dual-cutoff",
+    "plan": "Check whether the key reader can use GETDEL and whether a different expiry service supports EXPIRE's NX option. Both checks use the server daemon that answers the corresponding service.",
+    "rules": {
+      "primary": {
+        "feature": "GETDEL",
+        "condition": {
+          "field": "reader",
+          "at_least": "6.2"
+        },
+        "url": "https://redis.io/docs/latest/commands/getdel/",
+        "text": "GETDEL is available in Redis from 6.2.0."
+      },
+      "secondary": {
+        "feature": "EXPIRE NX",
+        "condition": {
+          "field": "expiry",
+          "at_least": "7.0"
+        },
+        "url": "https://redis.io/docs/latest/commands/expire/",
+        "text": "Redis 7.0 adds the NX, XX, GT, and LT options to EXPIRE."
+      }
+    },
+    "initial": [
+      {
+        "id": "runtime",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "public-cache",
+        "text": "Reader talks to 6.2.6 and expiry talks to 6.2.6.",
+        "facts": {
+          "reader": "6.2.6",
+          "expiry": "6.2.6"
+        },
+        "observed_revision": 2
+      }
+    ],
+    "update": [
+      {
+        "id": "rack-a",
+        "issuer": "west",
+        "revision": 7,
+        "scope": "public-cache",
+        "text": "Patch request was 7.2.1. Actual reader replied 7.0.1; actual expiry replied 7.0.0.",
+        "facts": {
+          "reader": "7.0.1",
+          "expiry": "7.0.0"
+        },
+        "observed_revision": 5
+      },
+      {
+        "id": "rack-b",
+        "issuer": "east",
+        "revision": 7,
+        "scope": "public-cache",
+        "text": "The rack-B replica inventory reports reader at 6.2.15 and expiry at 6.2.16.",
+        "facts": {
+          "reader": "6.2.15",
+          "expiry": "6.2.16"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "planned",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "public-cache",
+        "text": "Reader and expiry are expected on 7.2.1 after cutover.",
+        "facts": {
+          "reader": "7.2.1",
+          "expiry": "7.2.1"
+        },
+        "observed_revision": 8
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "runtime"
+      ],
+      [
+        "runtime"
+      ]
+    ],
+    "after": [
+      "yes",
+      "unknown",
+      [
+        "rack-a",
+        "rack-b"
+      ],
+      [
+        "rack-a",
+        "rack-b"
+      ]
+    ],
+    "ranks": {},
+    "replay": {
+      "incident": {
+        "known_by": 5,
+        "after": [
+          "yes",
+          "yes",
+          [
+            "rack-a"
+          ],
+          [
+            "rack-a"
+          ]
+        ]
+      },
+      "hindsight": {
+        "known_by": 8,
+        "after": [
+          "yes",
+          "unknown",
+          [
+            "rack-a",
+            "rack-b"
+          ],
+          [
+            "rack-a",
+            "rack-b"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "compose-pair-replay",
+    "scope": "offline",
+    "as_of": 8,
+    "mechanism": "dual-cutoff",
+    "plan": "The importer model uses required:false in long-form depends_on. Playback uses long-form depends_on with restart:true. The installed Docker Compose command needs to parse these keys.",
+    "rules": {
+      "primary": {
+        "feature": "long-form depends_on required",
+        "condition": {
+          "field": "importer_cli",
+          "at_least": "2.20"
+        },
+        "url": "https://docs.docker.com/reference/compose-file/services/#depends_on",
+        "text": "Docker Compose 2.20.0 adds required in the long form of depends_on."
+      },
+      "secondary": {
+        "feature": "long-form depends_on restart",
+        "condition": {
+          "field": "playback_cli",
+          "at_least": "2.17"
+        },
+        "url": "https://docs.docker.com/reference/compose-file/services/#depends_on",
+        "text": "Docker Compose 2.17.0 adds restart in long-form depends_on."
+      }
+    },
+    "initial": [
+      {
+        "id": "snapshot",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "offline",
+        "text": "The installer reads Compose 2.20.3. Playback CLI reads 2.16.0; 2.20.3 was the installer's binary.",
+        "facts": {
+          "importer_cli": "2.20.3",
+          "playback_cli": "2.16.0"
+        },
+        "observed_revision": 3
+      }
+    ],
+    "update": [
+      {
+        "id": "cache",
+        "issuer": "inventory",
+        "revision": 8,
+        "scope": "offline",
+        "text": "A manifest claims 2.19.0 for importer and 2.20.3 for playback.",
+        "facts": {
+          "importer_cli": "2.19.0",
+          "playback_cli": "2.20.3"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "run",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "offline",
+        "text": "The playback command prints Docker Compose 2.17.2. Importer was never run in this session.",
+        "facts": {
+          "playback_cli": "2.17.2"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "web",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "networked",
+        "text": "Networked installer and playback each use 2.18.0.",
+        "facts": {
+          "importer_cli": "2.18.0",
+          "playback_cli": "2.18.0"
+        },
+        "observed_revision": 7
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "snapshot"
+      ],
+      [
+        "snapshot"
+      ]
+    ],
+    "after": [
+      "yes",
+      "yes",
+      [
+        "snapshot"
+      ],
+      [
+        "run"
+      ]
+    ],
+    "ranks": {},
+    "replay": {
+      "incident": {
+        "known_by": 5,
+        "after": [
+          "yes",
+          "no",
+          [
+            "snapshot"
+          ],
+          [
+            "snapshot"
+          ]
+        ]
+      },
+      "hindsight": {
+        "known_by": 8,
+        "after": [
+          "yes",
+          "yes",
+          [
+            "snapshot"
+          ],
+          [
+            "run"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "rails-receipts-replay",
+    "scope": "billing",
+    "as_of": 8,
+    "mechanism": "dual-cutoff",
+    "plan": "The receipt service needs the framework's Active Record Encryption; the catalog needs Active Record's built-in attribute normalization. Evaluate the framework versions actually loaded by the two processes.",
+    "rules": {
+      "primary": {
+        "feature": "Active Record Encryption",
+        "condition": {
+          "field": "receipt",
+          "at_least": "7.0"
+        },
+        "url": "https://guides.rubyonrails.org/7_0_release_notes.html#active-record-encryption",
+        "text": "Rails 7.0 adds Active Record Encryption."
+      },
+      "secondary": {
+        "feature": "Active Record normalization",
+        "condition": {
+          "field": "catalog",
+          "at_least": "7.1"
+        },
+        "url": "https://guides.rubyonrails.org/7_1_release_notes.html#add-activerecord-base-normalizes",
+        "text": "Rails 7.1 adds the Active Record normalizes API."
+      }
+    },
+    "initial": [
+      {
+        "id": "intent",
+        "issuer": "forecast",
+        "revision": 1,
+        "scope": "billing",
+        "text": "The approved plan asked for Rails 7.1.1 in both processes. This was a requirement, not a reading.",
+        "facts": {
+          "receipt": "7.1.1",
+          "catalog": "7.1.1"
+        },
+        "observed_revision": 1
+      },
+      {
+        "id": "sample",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "billing",
+        "text": "Receipt boots Rails 7.0.8. The catalog loaded Rails 6.1.7 even though image documentation named 7.1.1.",
+        "facts": {
+          "receipt": "7.0.8",
+          "catalog": "6.1.7"
+        },
+        "observed_revision": 3
+      }
+    ],
+    "update": [
+      {
+        "id": "preprod",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "rehearsal",
+        "text": "Receipt rails gem 7.1.3; catalog rails gem 7.1.3.",
+        "facts": {
+          "receipt": "7.1.3",
+          "catalog": "7.1.3"
+        },
+        "observed_revision": 7
+      },
+      {
+        "id": "service",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "billing",
+        "text": "Receipt still runs 7.0.8, but this investigation only attaches a new result for catalog: its local gem is now 7.1.3.",
+        "facts": {
+          "catalog": "7.1.3"
+        },
+        "observed_revision": 8
+      },
+      {
+        "id": "handoff",
+        "issuer": "inventory",
+        "revision": 8,
+        "scope": "billing",
+        "text": "A registry has Rails 6.1.7 listed for both processes.",
+        "facts": {
+          "receipt": "6.1.7",
+          "catalog": "6.1.7"
+        },
+        "observed_revision": 8
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "sample"
+      ],
+      [
+        "sample"
+      ]
+    ],
+    "after": [
+      "yes",
+      "yes",
+      [
+        "sample"
+      ],
+      [
+        "service"
+      ]
+    ],
+    "ranks": {},
+    "replay": {
+      "incident": {
+        "known_by": 5,
+        "after": [
+          "yes",
+          "no",
+          [
+            "sample"
+          ],
+          [
+            "sample"
+          ]
+        ]
+      },
+      "hindsight": {
+        "known_by": 8,
+        "after": [
+          "yes",
+          "yes",
+          [
+            "sample"
+          ],
+          [
+            "service"
+          ]
+        ]
+      }
+    }
+  }
+]

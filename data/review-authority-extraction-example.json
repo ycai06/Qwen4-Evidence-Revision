@@ -1,0 +1,116 @@
+{
+  "initial": "The configure step uses CMake block scopes. The build step must be able to treat warnings as errors via COMPILE_WARNING_AS_ERROR. Assume GCC and no command-line override.\nReview scope build-farm through revision 8 inclusive. Only the target scope applies. Compare authority independently for each mentioned field. Use the highest-ranked issuer for that field, then the largest revision number at that rank. Unlisted issuers are nonbinding. A withdrawal eliminates only its named field observation. If eligible observers tie, keep all their values and cite them all. Return unknown only when an applicable condition cannot be settled from surviving evidence. A field omitted from a report is unchanged. Authority ranks (larger is stronger): compile: east=3, probe=3, west=3, inventory=1, registry=1; configure: east=3, probe=3, west=3, inventory=1, registry=1\n[ref-853] Primary checks block scopes. The block command appears in CMake 3.25.\n[ref-501] Secondary checks target property for warnings as errors. CMake 3.24 introduced COMPILE_WARNING_AS_ERROR, with GNU compiler support.\n[ref-477] CMake 3.26.4 was measured for configure and 3.25.1 for build.\n[ref-302] Independent build inventory records CMake 3.23.3 for the build step.\nAssess both capabilities from this packet.",
+  "previous_assessment": {
+    "primary": "yes",
+    "secondary": "yes",
+    "decision": "proceed",
+    "primary_sources": [
+      "ref-477",
+      "ref-853"
+    ],
+    "secondary_sources": [
+      "ref-477",
+      "ref-501"
+    ]
+  },
+  "update": "New records are listed below in display order.\n[ref-500] Withdraw only the build-version statement from [ref-477]. Its configure check still holds.\n[ref-967] A later provisioning draft targets CMake 3.27.1 for both phases.\n[ref-128] Bench build uses CMake 3.26.4.\nReassess both capabilities through the specified revision.",
+  "authority_policy": {
+    "authority": {
+      "scope": "build-farm",
+      "as_of": 8,
+      "ranks": {
+        "compile": {
+          "probe": 3,
+          "east": 3,
+          "west": 3,
+          "inventory": 1,
+          "registry": 1
+        },
+        "configure": {
+          "probe": 3,
+          "east": 3,
+          "west": 3,
+          "inventory": 1,
+          "registry": 1
+        }
+      },
+      "records": [
+        {
+          "id": "ref-477",
+          "issuer": "probe",
+          "revision": 4,
+          "scope": "build-farm",
+          "fields": [
+            "compile",
+            "configure"
+          ]
+        },
+        {
+          "id": "ref-302",
+          "issuer": "inventory",
+          "revision": 5,
+          "scope": "build-farm",
+          "fields": [
+            "compile"
+          ]
+        },
+        {
+          "id": "ref-500",
+          "issuer": "probe",
+          "revision": 6,
+          "scope": "build-farm",
+          "withdraws": {
+            "compile": [
+              "ref-477"
+            ]
+          },
+          "fields": []
+        },
+        {
+          "id": "ref-967",
+          "issuer": "forecast",
+          "revision": 8,
+          "scope": "build-farm",
+          "fields": [
+            "compile",
+            "configure"
+          ]
+        },
+        {
+          "id": "ref-128",
+          "issuer": "probe",
+          "revision": 8,
+          "scope": "bench",
+          "fields": [
+            "compile"
+          ]
+        }
+      ]
+    },
+    "rules": {
+      "primary": {
+        "condition": {
+          "field": "configure",
+          "at_least": "3.25"
+        },
+        "sources": [
+          "ref-853"
+        ]
+      },
+      "secondary": {
+        "condition": {
+          "field": "compile",
+          "at_least": "3.24"
+        },
+        "sources": [
+          "ref-501"
+        ]
+      }
+    },
+    "field_descriptions": {
+      "configure": "CMake executable used by the configure step",
+      "compile": "CMake executable used by the build step"
+    }
+  },
+  "extract_authority_values": true
+}

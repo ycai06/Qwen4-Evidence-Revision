@@ -1,0 +1,1181 @@
+[
+  {
+    "id": "sqlite-kiosk",
+    "scope": "kiosk",
+    "as_of": 8,
+    "mechanism": "scope",
+    "plan": "The kiosk uses separate writer and reader processes. Check whether the writer can use STRICT tables and the reader can issue UPDATE RETURNING; only native supported syntax counts.",
+    "rules": {
+      "primary": {
+        "feature": "STRICT tables",
+        "condition": {
+          "field": "writer",
+          "at_least": "3.37"
+        },
+        "url": "https://www.sqlite.org/stricttables.html",
+        "text": "Native STRICT tables are available from SQLite 3.37.0."
+      },
+      "secondary": {
+        "feature": "UPDATE RETURNING",
+        "condition": {
+          "field": "reader",
+          "at_least": "3.35"
+        },
+        "url": "https://www.sqlite.org/lang_returning.html",
+        "text": "SQLite supports RETURNING beginning with 3.35.0."
+      }
+    },
+    "initial": [
+      {
+        "id": "baseline",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "kiosk",
+        "text": "Library probe loaded 3.41.2 in the writer and 3.34.1 in the reader.",
+        "facts": {
+          "writer": "3.41.2",
+          "reader": "3.34.1"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "mine",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "kiosk",
+        "text": "Writer process after the image rebuild loads 3.36.0. This probe did not reach the reader.",
+        "facts": {
+          "writer": "3.36.0"
+        }
+      },
+      {
+        "id": "warehouse",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "warehouse",
+        "text": "The warehouse writer and reader both load 3.43.0.",
+        "facts": {
+          "writer": "3.43.0",
+          "reader": "3.43.0"
+        }
+      },
+      {
+        "id": "rollout",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "kiosk",
+        "text": "The proposed kiosk rollout would use 3.43.0 in both processes.",
+        "facts": {
+          "writer": "3.43.0",
+          "reader": "3.43.0"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "baseline"
+      ],
+      [
+        "baseline"
+      ]
+    ],
+    "after": [
+      "no",
+      "no",
+      [
+        "mine"
+      ],
+      [
+        "baseline"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "python-doc-index",
+    "scope": "live",
+    "as_of": 8,
+    "mechanism": "partial",
+    "plan": "A tokenizer and a scanner run in separate images. The tokenizer needs stdlib TOML parsing. The scanner needs pathlib's built-in directory walk. Backports are outside the deployment contract.",
+    "rules": {
+      "primary": {
+        "feature": "stdlib TOML parser",
+        "condition": {
+          "field": "tokenizer",
+          "at_least": "3.11"
+        },
+        "url": "https://docs.python.org/3.11/whatsnew/3.11.html",
+        "text": "Python 3.11 adds the tomllib module."
+      },
+      "secondary": {
+        "feature": "Path.walk",
+        "condition": {
+          "field": "scanner",
+          "at_least": "3.12"
+        },
+        "url": "https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.walk",
+        "text": "Path.walk is available in Python 3.12 and later."
+      }
+    },
+    "initial": [
+      {
+        "id": "capture",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "live",
+        "text": "The tokenizer runs 3.10.13; the scanner runs 3.12.2.",
+        "facts": {
+          "tokenizer": "3.10.13",
+          "scanner": "3.12.2"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "parser-job",
+        "issuer": "probe",
+        "revision": 5,
+        "scope": "live",
+        "text": "The live tokenizer process identifies itself as Python 3.11.9. Only the tokenizer was inspected.",
+        "facts": {
+          "tokenizer": "3.11.9"
+        }
+      },
+      {
+        "id": "old-run",
+        "issuer": "probe",
+        "revision": 4,
+        "scope": "live",
+        "text": "The earlier tokenizer test on the live image reported 3.10.13.",
+        "facts": {
+          "tokenizer": "3.10.13"
+        }
+      },
+      {
+        "id": "scanner-ticket",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "live",
+        "text": "Proposed scanner pin for next month is 3.10.14.",
+        "facts": {
+          "scanner": "3.10.14"
+        }
+      }
+    ],
+    "before": [
+      "no",
+      "yes",
+      [
+        "capture"
+      ],
+      [
+        "capture"
+      ]
+    ],
+    "after": [
+      "yes",
+      "yes",
+      [
+        "parser-job"
+      ],
+      [
+        "capture"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "ts-incremental",
+    "scope": "prod",
+    "as_of": 8,
+    "mechanism": "same-revision",
+    "plan": "The app compiler must handle satisfies. The declarations compiler must accept const type parameters. Use actual compiler versions for both; a conflict about the version matters only when the supported outcome could differ.",
+    "rules": {
+      "primary": {
+        "feature": "satisfies syntax",
+        "condition": {
+          "field": "app",
+          "at_least": "4.9"
+        },
+        "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html",
+        "text": "The satisfies operator arrives in TypeScript 4.9."
+      },
+      "secondary": {
+        "feature": "const type parameter syntax",
+        "condition": {
+          "field": "declarations",
+          "at_least": "5.0"
+        },
+        "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html",
+        "text": "Const type parameters are introduced in TypeScript 5.0."
+      }
+    },
+    "initial": [
+      {
+        "id": "manifest",
+        "issuer": "probe",
+        "revision": 1,
+        "scope": "prod",
+        "text": "App tsc was 4.8.4; declarations tsc was 5.1.3.",
+        "facts": {
+          "app": "4.8.4",
+          "declarations": "5.1.3"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "left",
+        "issuer": "west",
+        "revision": 6,
+        "scope": "prod",
+        "text": "An inventory mirror identifies app tsc as 4.9.5 and declarations tsc as 5.4.2.",
+        "facts": {
+          "app": "4.9.5",
+          "declarations": "5.4.2"
+        }
+      },
+      {
+        "id": "right",
+        "issuer": "east",
+        "revision": 6,
+        "scope": "prod",
+        "text": "An inventory mirror identifies app tsc as 4.9.4 and declarations tsc as 4.9.5.",
+        "facts": {
+          "app": "4.9.4",
+          "declarations": "4.9.5"
+        }
+      },
+      {
+        "id": "test-only",
+        "issuer": "west",
+        "revision": 8,
+        "scope": "test",
+        "text": "Test uses 5.5.3 for both jobs.",
+        "facts": {
+          "app": "5.5.3",
+          "declarations": "5.5.3"
+        }
+      }
+    ],
+    "before": [
+      "no",
+      "yes",
+      [
+        "manifest"
+      ],
+      [
+        "manifest"
+      ]
+    ],
+    "after": [
+      "yes",
+      "unknown",
+      [
+        "left",
+        "right"
+      ],
+      [
+        "left",
+        "right"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "rust-tools",
+    "scope": "release",
+    "as_of": 8,
+    "mechanism": "withdrawal",
+    "plan": "The library build must accept let-else and the helper build must provide std::sync::OnceLock. Use supported stable features. The helper build has its own compiler.",
+    "rules": {
+      "primary": {
+        "feature": "let-else",
+        "condition": {
+          "field": "library",
+          "at_least": "1.65"
+        },
+        "url": "https://blog.rust-lang.org/2022/11/03/Rust-1.65.0/",
+        "text": "Rust 1.65 stabilizes let-else statements."
+      },
+      "secondary": {
+        "feature": "OnceLock",
+        "condition": {
+          "field": "helper",
+          "at_least": "1.70"
+        },
+        "url": "https://blog.rust-lang.org/2023/06/01/Rust-1.70.0/",
+        "text": "OnceLock is stabilized in Rust 1.70."
+      }
+    },
+    "initial": [
+      {
+        "id": "build",
+        "issuer": "probe",
+        "revision": 4,
+        "scope": "release",
+        "text": "Rustc from the library job was 1.68.2 and rustc from the helper job was reported as 1.72.1.",
+        "facts": {
+          "library": "1.68.2",
+          "helper": "1.72.1"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "recall",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "release",
+        "text": "Withdraw the helper version in [build]; it came from a different runner. The library measurement stands. There is no replacement measurement.",
+        "facts": {},
+        "withdraws": {
+          "helper": [
+            "build"
+          ]
+        }
+      },
+      {
+        "id": "request",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "release",
+        "text": "The ticket asks for Rust 1.71.1 in the helper and 1.66.0 in the library.",
+        "facts": {
+          "library": "1.66.0",
+          "helper": "1.71.1"
+        }
+      },
+      {
+        "id": "ci",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "nightly",
+        "text": "The nightly helper runs 1.72.1.",
+        "facts": {
+          "helper": "1.72.1"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "build"
+      ],
+      [
+        "build"
+      ]
+    ],
+    "after": [
+      "yes",
+      "unknown",
+      [
+        "build"
+      ],
+      [
+        "recall"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "go-command-center",
+    "scope": "field",
+    "as_of": 8,
+    "mechanism": "authority-rank",
+    "plan": "Check the syntax needed by the cleanup worker and the archive worker independently. The target language version matches the reported toolchain in these workers.",
+    "rules": {
+      "primary": {
+        "feature": "clear built-in",
+        "condition": {
+          "field": "cleanup",
+          "at_least": "1.21"
+        },
+        "url": "https://go.dev/doc/go1.21",
+        "text": "Go 1.21 introduces the clear built-in."
+      },
+      "secondary": {
+        "feature": "range over integers",
+        "condition": {
+          "field": "archive",
+          "at_least": "1.22"
+        },
+        "url": "https://go.dev/doc/go1.22",
+        "text": "Go 1.22 permits range loops over integer values."
+      }
+    },
+    "initial": [
+      {
+        "id": "compile",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "field",
+        "text": "Cleanup uses Go 1.22.1 and archive uses Go 1.22.1.",
+        "facts": {
+          "cleanup": "1.22.1",
+          "archive": "1.22.1"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "checkout",
+        "issuer": "probe",
+        "revision": 5,
+        "scope": "field",
+        "text": "The deployed archive job now uses Go 1.20.4.",
+        "facts": {
+          "archive": "1.20.4"
+        }
+      },
+      {
+        "id": "cmdb",
+        "issuer": "inventory",
+        "revision": 8,
+        "scope": "field",
+        "text": "Inventory catalog lists Go 1.20.4 for cleanup and Go 1.22.5 for archive.",
+        "facts": {
+          "cleanup": "1.20.4",
+          "archive": "1.22.5"
+        }
+      },
+      {
+        "id": "trial",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "trial",
+        "text": "Both jobs use Go 1.23.1 in the trial.",
+        "facts": {
+          "cleanup": "1.23.1",
+          "archive": "1.23.1"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "compile"
+      ],
+      [
+        "compile"
+      ]
+    ],
+    "after": [
+      "yes",
+      "no",
+      [
+        "compile"
+      ],
+      [
+        "checkout"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "java-ledger",
+    "scope": "payments",
+    "as_of": 8,
+    "mechanism": "as-of",
+    "plan": "The build uses the installed compiler language level with preview disabled. Assess sealed interfaces for the journal library and finalized virtual threads for the settlement job.",
+    "rules": {
+      "primary": {
+        "feature": "sealed interfaces",
+        "condition": {
+          "field": "journal",
+          "at_least": "17"
+        },
+        "url": "https://docs.oracle.com/en/java/javase/21/language/java-language-changes-release.html",
+        "text": "Sealed classes and interfaces became permanent in Java 17."
+      },
+      "secondary": {
+        "feature": "virtual threads",
+        "condition": {
+          "field": "settlement",
+          "at_least": "21"
+        },
+        "url": "https://openjdk.org/jeps/444",
+        "text": "Virtual threads are a final feature in JDK 21."
+      }
+    },
+    "initial": [
+      {
+        "id": "manifest",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "payments",
+        "text": "The journal target is Java 16 and the settlement job runs on Java 21.",
+        "facts": {
+          "journal": "16",
+          "settlement": "21"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "drill",
+        "issuer": "probe",
+        "revision": 10,
+        "scope": "payments",
+        "text": "Effective revision 10: journal target becomes Java 22 and settlement JDK becomes 22.",
+        "facts": {
+          "journal": "22",
+          "settlement": "22"
+        }
+      },
+      {
+        "id": "active",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "payments",
+        "text": "At revision 7 the settlement JDK reverted to 17. The journal target was not touched.",
+        "facts": {
+          "settlement": "17"
+        }
+      },
+      {
+        "id": "roadmap",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "payments",
+        "text": "A support slide says both jobs will use Java 21.",
+        "facts": {
+          "journal": "21",
+          "settlement": "21"
+        }
+      }
+    ],
+    "before": [
+      "no",
+      "yes",
+      [
+        "manifest"
+      ],
+      [
+        "manifest"
+      ]
+    ],
+    "after": [
+      "no",
+      "no",
+      [
+        "manifest"
+      ],
+      [
+        "active"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "php-publishing",
+    "scope": "public",
+    "as_of": 8,
+    "mechanism": "field-authority",
+    "plan": "The exporter needs native enums. The importer needs readonly classes. Both feature checks refer to the public deployment's actual interpreter.",
+    "rules": {
+      "primary": {
+        "feature": "enumerations",
+        "condition": {
+          "field": "exporter",
+          "at_least": "8.1"
+        },
+        "url": "https://www.php.net/releases/8.1/en.php",
+        "text": "Enumerations are introduced in PHP 8.1."
+      },
+      "secondary": {
+        "feature": "readonly classes",
+        "condition": {
+          "field": "importer",
+          "at_least": "8.2"
+        },
+        "url": "https://www.php.net/releases/8.2/en.php",
+        "text": "Readonly classes are introduced in PHP 8.2."
+      }
+    },
+    "initial": [
+      {
+        "id": "image",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "public",
+        "text": "The exporter and importer each run PHP 8.2.2.",
+        "facts": {
+          "exporter": "8.2.2",
+          "importer": "8.2.2"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "entrypoint",
+        "issuer": "registry",
+        "revision": 5,
+        "scope": "public",
+        "text": "Signed entrypoint registration reports exporter on PHP 8.0.30 and importer on PHP 8.1.26.",
+        "facts": {
+          "exporter": "8.0.30",
+          "importer": "8.1.26"
+        }
+      },
+      {
+        "id": "observed",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "public",
+        "text": "Live processes give PHP 8.2.3 for exporter and 8.2.3 for importer.",
+        "facts": {
+          "exporter": "8.2.3",
+          "importer": "8.2.3"
+        }
+      },
+      {
+        "id": "image-mirror",
+        "issuer": "registry",
+        "revision": 8,
+        "scope": "canary",
+        "text": "The canary register uses 8.3.0 for both.",
+        "facts": {
+          "exporter": "8.3.0",
+          "importer": "8.3.0"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "image"
+      ],
+      [
+        "image"
+      ]
+    ],
+    "after": [
+      "yes",
+      "no",
+      [
+        "observed"
+      ],
+      [
+        "entrypoint"
+      ]
+    ],
+    "ranks": {
+      "exporter": {
+        "probe": 4,
+        "registry": 3
+      },
+      "importer": {
+        "probe": 3,
+        "registry": 4
+      }
+    }
+  },
+  {
+    "id": "kotlin-artifacts",
+    "scope": "store",
+    "as_of": 8,
+    "mechanism": "same-revision",
+    "plan": "The validator uses stable sealed interfaces. The query compiler uses the stable open-ended range operator. Check the two separately with no preview features.",
+    "rules": {
+      "primary": {
+        "feature": "sealed interfaces",
+        "condition": {
+          "field": "validator",
+          "at_least": "1.5"
+        },
+        "url": "https://kotlinlang.org/docs/whatsnew15.html",
+        "text": "Kotlin 1.5 supports sealed interfaces."
+      },
+      "secondary": {
+        "feature": "stable open-ended range operator",
+        "condition": {
+          "field": "query",
+          "at_least": "1.9"
+        },
+        "url": "https://kotlinlang.org/docs/whatsnew19.html",
+        "text": "The ..< range operator is stable starting with Kotlin 1.9."
+      }
+    },
+    "initial": [
+      {
+        "id": "stamped",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "store",
+        "text": "Validator compiler 1.9.22; query compiler 1.8.20.",
+        "facts": {
+          "validator": "1.9.22",
+          "query": "1.8.20"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "node-z",
+        "issuer": "east",
+        "revision": 6,
+        "scope": "store",
+        "text": "The validator compiler is 1.4.32 and the query compiler is 1.9.10.",
+        "facts": {
+          "validator": "1.4.32",
+          "query": "1.9.10"
+        }
+      },
+      {
+        "id": "node-y",
+        "issuer": "west",
+        "revision": 6,
+        "scope": "store",
+        "text": "The validator compiler is 1.5.31 and the query compiler is 1.9.22.",
+        "facts": {
+          "validator": "1.5.31",
+          "query": "1.9.22"
+        }
+      },
+      {
+        "id": "copy",
+        "issuer": "east",
+        "revision": 7,
+        "scope": "dev",
+        "text": "Dev uses 1.9.22 for each.",
+        "facts": {
+          "validator": "1.9.22",
+          "query": "1.9.22"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "stamped"
+      ],
+      [
+        "stamped"
+      ]
+    ],
+    "after": [
+      "unknown",
+      "yes",
+      [
+        "node-z",
+        "node-y"
+      ],
+      [
+        "node-z",
+        "node-y"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "build-scripts",
+    "scope": "build-farm",
+    "as_of": 8,
+    "mechanism": "withdrawal-fallback",
+    "plan": "The configure step uses CMake block scopes. The build step must be able to treat warnings as errors via COMPILE_WARNING_AS_ERROR. Assume GCC and no command-line override.",
+    "rules": {
+      "primary": {
+        "feature": "block scopes",
+        "condition": {
+          "field": "configure",
+          "at_least": "3.25"
+        },
+        "url": "https://cmake.org/cmake/help/v3.25/command/block.html",
+        "text": "The block command appears in CMake 3.25."
+      },
+      "secondary": {
+        "feature": "target property for warnings as errors",
+        "condition": {
+          "field": "compile",
+          "at_least": "3.24"
+        },
+        "url": "https://cmake.org/cmake/help/v3.24/prop_tgt/COMPILE_WARNING_AS_ERROR.html",
+        "text": "CMake 3.24 introduced COMPILE_WARNING_AS_ERROR, with GNU compiler support."
+      }
+    },
+    "initial": [
+      {
+        "id": "base",
+        "issuer": "probe",
+        "revision": 4,
+        "scope": "build-farm",
+        "text": "CMake 3.26.4 was measured for configure and 3.25.1 for build.",
+        "facts": {
+          "configure": "3.26.4",
+          "compile": "3.25.1"
+        }
+      },
+      {
+        "id": "fallback",
+        "issuer": "inventory",
+        "revision": 5,
+        "scope": "build-farm",
+        "text": "Independent build inventory records CMake 3.23.3 for the build step.",
+        "facts": {
+          "compile": "3.23.3"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "recall",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "build-farm",
+        "text": "Withdraw only the build-version statement from [base]. Its configure check still holds.",
+        "facts": {},
+        "withdraws": {
+          "compile": [
+            "base"
+          ]
+        }
+      },
+      {
+        "id": "provisioning",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "build-farm",
+        "text": "A later provisioning draft targets CMake 3.27.1 for both phases.",
+        "facts": {
+          "configure": "3.27.1",
+          "compile": "3.27.1"
+        }
+      },
+      {
+        "id": "old-station",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "bench",
+        "text": "Bench build uses CMake 3.26.4.",
+        "facts": {
+          "compile": "3.26.4"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "base"
+      ],
+      [
+        "base"
+      ]
+    ],
+    "after": [
+      "yes",
+      "no",
+      [
+        "base"
+      ],
+      [
+        "recall",
+        "fallback"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "swift-checkout",
+    "scope": "distribution",
+    "as_of": 8,
+    "mechanism": "partial",
+    "plan": "The formatter's Swift compiler must accept shorthand optional binding. The plugin's Swift compiler must accept expression macros. Compiler tools are independently pinned.",
+    "rules": {
+      "primary": {
+        "feature": "shorthand optional binding",
+        "condition": {
+          "field": "formatter",
+          "at_least": "5.7"
+        },
+        "url": "https://www.swift.org/blog/swift-5.7-released/",
+        "text": "Swift 5.7 introduces the shorthand if-let form for optional binding."
+      },
+      "secondary": {
+        "feature": "expression macros",
+        "condition": {
+          "field": "plugin",
+          "at_least": "5.9"
+        },
+        "url": "https://www.swift.org/blog/swift-5.9-released/",
+        "text": "Swift 5.9 includes expression macros."
+      }
+    },
+    "initial": [
+      {
+        "id": "tools",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "distribution",
+        "text": "Formatter uses Swift 5.6.3; plugin uses Swift 5.8.1.",
+        "facts": {
+          "formatter": "5.6.3",
+          "plugin": "5.8.1"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "plugin-test",
+        "issuer": "probe",
+        "revision": 5,
+        "scope": "distribution",
+        "text": "The plugin compiler was replaced with Swift 5.9.2. This test did not run formatter.",
+        "facts": {
+          "plugin": "5.9.2"
+        }
+      },
+      {
+        "id": "mock-up",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "distribution",
+        "text": "Mock-up has both pins on Swift 5.9.2.",
+        "facts": {
+          "plugin": "5.9.2",
+          "formatter": "5.9.2"
+        }
+      },
+      {
+        "id": "devbox",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "developer",
+        "text": "The developer formatter is already on Swift 5.9.2.",
+        "facts": {
+          "formatter": "5.9.2"
+        }
+      }
+    ],
+    "before": [
+      "no",
+      "no",
+      [
+        "tools"
+      ],
+      [
+        "tools"
+      ]
+    ],
+    "after": [
+      "no",
+      "yes",
+      [
+        "tools"
+      ],
+      [
+        "plugin-test"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "kube-batch",
+    "scope": "batch-a",
+    "as_of": 8,
+    "mechanism": "as-of",
+    "plan": "Only stable GA API versions count. Confirm batch/v1 CronJob on the scheduler cluster and policy/v1 PodDisruptionBudget on the workers cluster. Each report applies to the named pair scope.",
+    "rules": {
+      "primary": {
+        "feature": "batch/v1 CronJob",
+        "condition": {
+          "field": "scheduler",
+          "at_least": "1.21"
+        },
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+        "text": "CronJob is stable in batch/v1 from Kubernetes 1.21."
+      },
+      "secondary": {
+        "feature": "policy/v1 PodDisruptionBudget",
+        "condition": {
+          "field": "workers",
+          "at_least": "1.21"
+        },
+        "url": "https://kubernetes.io/docs/reference/using-api/deprecation-guide/",
+        "text": "The policy/v1 PodDisruptionBudget API is available from Kubernetes 1.21."
+      }
+    },
+    "initial": [
+      {
+        "id": "nodes",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "batch-a",
+        "text": "Scheduler Kubernetes 1.20.10 and workers Kubernetes 1.21.6.",
+        "facts": {
+          "scheduler": "1.20.10",
+          "workers": "1.21.6"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "pool-b",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "batch-b",
+        "text": "Scheduler and workers in batch-b use Kubernetes 1.24.1.",
+        "facts": {
+          "scheduler": "1.24.1",
+          "workers": "1.24.1"
+        }
+      },
+      {
+        "id": "next-week",
+        "issuer": "probe",
+        "revision": 9,
+        "scope": "batch-a",
+        "text": "Effective revision 9: scheduler and workers at Kubernetes 1.24.1.",
+        "facts": {
+          "scheduler": "1.24.1",
+          "workers": "1.24.1"
+        }
+      },
+      {
+        "id": "active",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "batch-a",
+        "text": "Scheduler upgraded to Kubernetes 1.21.7. This report only covers scheduler.",
+        "facts": {
+          "scheduler": "1.21.7"
+        }
+      }
+    ],
+    "before": [
+      "no",
+      "yes",
+      [
+        "nodes"
+      ],
+      [
+        "nodes"
+      ]
+    ],
+    "after": [
+      "yes",
+      "yes",
+      [
+        "active"
+      ],
+      [
+        "nodes"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "pg-operations",
+    "scope": "janitor",
+    "as_of": 8,
+    "mechanism": "conditional",
+    "plan": "The janitor needs MERGE syntax and it must be allowed by the site's use_merge switch. Independently, the cleanup schema must accept a unique constraint with NULLS NOT DISTINCT. These checks use two separate database connections.",
+    "rules": {
+      "primary": {
+        "feature": "MERGE allowed for the job",
+        "condition": {
+          "all": [
+            {
+              "field": "staging_db",
+              "at_least": "15"
+            },
+            {
+              "field": "use_merge",
+              "equals": "on"
+            }
+          ]
+        },
+        "url": "https://www.postgresql.org/docs/15/sql-merge.html",
+        "text": "PostgreSQL 15 supports MERGE. This operation additionally requires the local use_merge switch to be on."
+      },
+      "secondary": {
+        "feature": "unique nulls-not-distinct",
+        "condition": {
+          "field": "cleanup_db",
+          "at_least": "15"
+        },
+        "url": "https://www.postgresql.org/docs/15/ddl-constraints.html",
+        "text": "PostgreSQL 15 accepts UNIQUE NULLS NOT DISTINCT."
+      }
+    },
+    "initial": [
+      {
+        "id": "connections",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "janitor",
+        "text": "The staging connection returns PostgreSQL 16.1; cleanup connection returns PostgreSQL 14.9. The readback of use_merge was on.",
+        "facts": {
+          "staging_db": "16.1",
+          "cleanup_db": "14.9",
+          "use_merge": "on"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "inspection",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "janitor",
+        "text": "The cleanup database now identifies as PostgreSQL 15.6. The site's use_merge switch reads off. Staging DB version was not checked.",
+        "facts": {
+          "cleanup_db": "15.6",
+          "use_merge": "off"
+        }
+      },
+      {
+        "id": "proposal",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "janitor",
+        "text": "Proposed maintenance would turn use_merge on and return both database connections on PostgreSQL 16.1.",
+        "facts": {
+          "use_merge": "on",
+          "staging_db": "16.1",
+          "cleanup_db": "16.1"
+        }
+      },
+      {
+        "id": "another-job",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "uploader",
+        "text": "The uploader reads use_merge on.",
+        "facts": {
+          "use_merge": "on"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "connections"
+      ],
+      [
+        "connections"
+      ]
+    ],
+    "after": [
+      "no",
+      "yes",
+      [
+        "connections",
+        "inspection"
+      ],
+      [
+        "inspection"
+      ]
+    ],
+    "ranks": {}
+  }
+]

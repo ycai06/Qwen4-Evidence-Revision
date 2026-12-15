@@ -1,0 +1,22 @@
+{
+  "sqlite-kiosk": {"writer": "SQLite version loaded by the writer process", "reader": "SQLite version loaded by the reader process"},
+  "python-doc-index": {"tokenizer": "Python runtime of the tokenization process", "scanner": "Python runtime of the directory scanner"},
+  "ts-incremental": {"app": "TypeScript compiler of the app job", "declarations": "TypeScript compiler of the declarations job"},
+  "rust-tools": {"library": "rustc version in the library build", "helper": "rustc version in the helper build"},
+  "go-command-center": {"cleanup": "Go toolchain in the cleanup worker", "archive": "Go toolchain in the archive worker"},
+  "java-ledger": {"journal": "Java language target of the journal library", "settlement": "Java runtime of the settlement job"},
+  "php-publishing": {"exporter": "PHP interpreter version in the public exporter", "importer": "PHP interpreter version in the public importer"},
+  "kotlin-artifacts": {"validator": "compiler version of the validator", "query": "compiler version for the query build"},
+  "build-scripts": {"configure": "CMake executable used by the configure step", "compile": "CMake executable used by the build step"},
+  "swift-checkout": {"formatter": "Swift compiler that runs the formatter", "plugin": "Swift compiler used for the plugin"},
+  "kube-batch": {"scheduler": "Kubernetes server version of the scheduler cluster", "workers": "Kubernetes server version of the workers cluster"},
+  "pg-operations": {"staging_db": "PostgreSQL version on the staging connection", "cleanup_db": "PostgreSQL version on the cleanup connection", "use_merge": "the local use_merge switch value read from the deployment"},
+  "rails-receipts": {"receipt": "Rails version actually loaded by the receipt service", "catalog": "Rails version actually loaded by the catalog service"},
+  "gradle-workstations": {"primary_gradle": "resolved Gradle version of the primary wrapper", "secondary_gradle": "resolved Gradle version of the secondary wrapper"},
+  "curl-ingest": {"client": "curl version used by the ingest client", "error_worker": "curl version of the error worker"},
+  "redis-retention": {"reader": "Redis version on the server used by the key reader", "expiry": "Redis version on the expiry service server"},
+  "spark-jobs": {"feature": "PySpark package version in the feature job", "rollup": "PySpark package version in the rollup job"},
+  "compose-pair": {"importer_cli": "Docker Compose executable version on the importer or installer", "playback_cli": "Docker Compose executable version used by playback"},
+  "node-poller": {"poller": "Node runtime of the poller", "render": "Node runtime of the render process", "network_enable": "read-back value of the network_enable switch"},
+  "dotnet-analyzers": {"lexer": "C# language version of the lexer analyzer", "collector": "C# language version of the collector analyzer"}
+}

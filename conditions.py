@@ -84,7 +84,7 @@ def citation_ids(spec, valid_ids):
     return set(found)
 
 
-def infer(rule, facts, valid_ids):
+def infer(rule, facts, valid_ids, *, allow_missing_sources=False):
     predicate = rule.get("condition")
     names = sorted(dependencies(predicate))
     support = citation_ids(rule, valid_ids)
@@ -106,7 +106,10 @@ def infer(rule, facts, valid_ids):
         ):
             raise ValueError(f"Fact {name} needs one or more explicit possible values")
         options.append(values)
-        support |= citation_ids(entry, valid_ids)
+        if not (
+            allow_missing_sources and values == [None] and entry.get("sources") == []
+        ):
+            support |= citation_ids(entry, valid_ids)
     if math.prod(map(len, options)) > 256:
         raise ValueError(
             "Too many possible inventory combinations for automatic review"
@@ -119,7 +122,7 @@ def infer(rule, facts, valid_ids):
     return status, sorted(support)
 
 
-def review_policy(policy, valid_ids):
+def review_policy(policy, valid_ids, *, allow_missing_sources=False):
     if not isinstance(policy, dict):
         raise ValueError("policy must be a JSON object")
     facts = policy.get("initial_facts")
@@ -138,8 +141,18 @@ def review_policy(policy, valid_ids):
     ):
         raise ValueError("Provide exactly the primary and secondary capability rules")
     current = {**facts, **changes}
-    p, p_sources = infer(rules["primary"], current, valid_ids)
-    s, s_sources = infer(rules["secondary"], current, valid_ids)
+    p, p_sources = infer(
+        rules["primary"],
+        current,
+        valid_ids,
+        allow_missing_sources=allow_missing_sources,
+    )
+    s, s_sources = infer(
+        rules["secondary"],
+        current,
+        valid_ids,
+        allow_missing_sources=allow_missing_sources,
+    )
     return dict(
         primary=p,
         secondary=s,

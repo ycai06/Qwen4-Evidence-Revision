@@ -1,0 +1,813 @@
+[
+  {
+    "id": "rails-receipts",
+    "scope": "billing",
+    "as_of": 8,
+    "mechanism": "scope",
+    "plan": "The receipt service needs the framework's Active Record Encryption; the catalog needs Active Record's built-in attribute normalization. Evaluate the framework versions actually loaded by the two processes.",
+    "rules": {
+      "primary": {
+        "feature": "Active Record Encryption",
+        "condition": {
+          "field": "receipt",
+          "at_least": "7.0"
+        },
+        "url": "https://guides.rubyonrails.org/7_0_release_notes.html#active-record-encryption",
+        "text": "Rails 7.0 adds Active Record Encryption."
+      },
+      "secondary": {
+        "feature": "Active Record normalization",
+        "condition": {
+          "field": "catalog",
+          "at_least": "7.1"
+        },
+        "url": "https://guides.rubyonrails.org/7_1_release_notes.html#add-activerecord-base-normalizes",
+        "text": "Rails 7.1 adds the Active Record normalizes API."
+      }
+    },
+    "initial": [
+      {
+        "id": "intent",
+        "issuer": "forecast",
+        "revision": 1,
+        "scope": "billing",
+        "text": "The approved plan asked for Rails 7.1.1 in both processes. This was a requirement, not a reading.",
+        "facts": {
+          "receipt": "7.1.1",
+          "catalog": "7.1.1"
+        }
+      },
+      {
+        "id": "sample",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "billing",
+        "text": "Receipt boots Rails 7.0.8. The catalog loaded Rails 6.1.7 even though image documentation named 7.1.1.",
+        "facts": {
+          "receipt": "7.0.8",
+          "catalog": "6.1.7"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "preprod",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "rehearsal",
+        "text": "Receipt rails gem 7.1.3; catalog rails gem 7.1.3.",
+        "facts": {
+          "receipt": "7.1.3",
+          "catalog": "7.1.3"
+        }
+      },
+      {
+        "id": "service",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "billing",
+        "text": "Receipt still runs 7.0.8, but this investigation only attaches a new result for catalog: its local gem is now 7.1.3.",
+        "facts": {
+          "catalog": "7.1.3"
+        }
+      },
+      {
+        "id": "handoff",
+        "issuer": "inventory",
+        "revision": 8,
+        "scope": "billing",
+        "text": "A registry has Rails 6.1.7 listed for both processes.",
+        "facts": {
+          "receipt": "6.1.7",
+          "catalog": "6.1.7"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "sample"
+      ],
+      [
+        "sample"
+      ]
+    ],
+    "after": [
+      "yes",
+      "yes",
+      [
+        "sample"
+      ],
+      [
+        "service"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "gradle-workstations",
+    "scope": "builder",
+    "as_of": 8,
+    "mechanism": "field-authority",
+    "plan": "A JDK 21 daemon runs the primary build. A JDK 22 daemon runs the secondary build. Check Gradle support for running each daemon on that JDK, rather than whether an older daemon can use a matching Java toolchain.",
+    "rules": {
+      "primary": {
+        "feature": "running Gradle on Java 21",
+        "condition": {
+          "field": "primary_gradle",
+          "at_least": "8.5"
+        },
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "text": "Running Gradle itself on a Java 21 runtime requires Gradle 8.5 or later."
+      },
+      "secondary": {
+        "feature": "running Gradle on Java 22",
+        "condition": {
+          "field": "secondary_gradle",
+          "at_least": "8.8"
+        },
+        "url": "https://docs.gradle.org/current/userguide/compatibility.html#java_runtime",
+        "text": "Running Gradle itself on a Java 22 runtime requires Gradle 8.8 or later."
+      }
+    },
+    "initial": [
+      {
+        "id": "snapshot",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "builder",
+        "text": "Both daemon wrappers resolved Gradle 8.7. The build docs suggest 8.9.",
+        "facts": {
+          "primary_gradle": "8.7",
+          "secondary_gradle": "8.7"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "resolve",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "builder",
+        "text": "The primary's wrapper continues to resolve 8.7. The secondary wrapper reports 8.8; the Gradle 8.7 reference is the old wrapper.",
+        "facts": {
+          "primary_gradle": "8.7",
+          "secondary_gradle": "8.8"
+        }
+      },
+      {
+        "id": "pin",
+        "issuer": "registry",
+        "revision": 7,
+        "scope": "builder",
+        "text": "Wrapper registry attests the effective primary is 8.4 and the secondary is 8.7. There is an approved target of 8.9 for each.",
+        "facts": {
+          "primary_gradle": "8.4",
+          "secondary_gradle": "8.7"
+        }
+      },
+      {
+        "id": "cloud",
+        "issuer": "registry",
+        "revision": 8,
+        "scope": "cloud-builder",
+        "text": "Cloud builder's primary and secondary use Gradle 8.9.",
+        "facts": {
+          "primary_gradle": "8.9",
+          "secondary_gradle": "8.9"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "snapshot"
+      ],
+      [
+        "snapshot"
+      ]
+    ],
+    "after": [
+      "no",
+      "yes",
+      [
+        "pin"
+      ],
+      [
+        "resolve"
+      ]
+    ],
+    "ranks": {
+      "primary_gradle": {
+        "registry": 4,
+        "probe": 3
+      },
+      "secondary_gradle": {
+        "probe": 4,
+        "registry": 3
+      }
+    }
+  },
+  {
+    "id": "curl-ingest",
+    "scope": "ingest",
+    "as_of": 8,
+    "mechanism": "withdrawal",
+    "plan": "The client sends a JSON body using curl's --json option. The error worker needs --fail-with-body to keep a server error response body. The two binaries are selected separately.",
+    "rules": {
+      "primary": {
+        "feature": "--json",
+        "condition": {
+          "field": "client",
+          "at_least": "7.82"
+        },
+        "url": "https://curl.se/docs/manpage.html#--json",
+        "text": "Curl added --json in 7.82.0."
+      },
+      "secondary": {
+        "feature": "--fail-with-body",
+        "condition": {
+          "field": "error_worker",
+          "at_least": "7.76"
+        },
+        "url": "https://curl.se/docs/manpage.html#--fail-with-body",
+        "text": "Curl added --fail-with-body in 7.76.0."
+      }
+    },
+    "initial": [
+      {
+        "id": "child",
+        "issuer": "probe",
+        "revision": 4,
+        "scope": "ingest",
+        "text": "The reported child PID uses curl 7.84.0 and the worker PID uses curl 7.79.1.",
+        "facts": {
+          "client": "7.84.0",
+          "error_worker": "7.79.1"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "recall",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "ingest",
+        "text": "The binary associated with the child PID in [child] came from the diagnostic container. Retract only client; the worker's separate capture remains valid.",
+        "facts": {},
+        "withdraws": {
+          "client": [
+            "child"
+          ]
+        }
+      },
+      {
+        "id": "controller",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "control",
+        "text": "Controller uses curl 8.10.0. This binary is outside ingest.",
+        "facts": {
+          "client": "8.10.0"
+        }
+      },
+      {
+        "id": "target",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "ingest",
+        "text": "The planned client executable would use curl 8.10.0.",
+        "facts": {
+          "client": "8.10.0"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "child"
+      ],
+      [
+        "child"
+      ]
+    ],
+    "after": [
+      "unknown",
+      "yes",
+      [
+        "recall"
+      ],
+      [
+        "child"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "redis-retention",
+    "scope": "public-cache",
+    "as_of": 8,
+    "mechanism": "same-revision",
+    "plan": "Check whether the key reader can use GETDEL and whether a different expiry service supports EXPIRE's NX option. Both checks use the server daemon that answers the corresponding service.",
+    "rules": {
+      "primary": {
+        "feature": "GETDEL",
+        "condition": {
+          "field": "reader",
+          "at_least": "6.2"
+        },
+        "url": "https://redis.io/docs/latest/commands/getdel/",
+        "text": "GETDEL is available in Redis from 6.2.0."
+      },
+      "secondary": {
+        "feature": "EXPIRE NX",
+        "condition": {
+          "field": "expiry",
+          "at_least": "7.0"
+        },
+        "url": "https://redis.io/docs/latest/commands/expire/",
+        "text": "Redis 7.0 adds the NX, XX, GT, and LT options to EXPIRE."
+      }
+    },
+    "initial": [
+      {
+        "id": "runtime",
+        "issuer": "probe",
+        "revision": 2,
+        "scope": "public-cache",
+        "text": "Reader talks to 6.2.6 and expiry talks to 6.2.6.",
+        "facts": {
+          "reader": "6.2.6",
+          "expiry": "6.2.6"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "rack-a",
+        "issuer": "west",
+        "revision": 7,
+        "scope": "public-cache",
+        "text": "Patch request was 7.2.1. Actual reader replied 7.0.1; actual expiry replied 7.0.0.",
+        "facts": {
+          "reader": "7.0.1",
+          "expiry": "7.0.0"
+        }
+      },
+      {
+        "id": "rack-b",
+        "issuer": "east",
+        "revision": 7,
+        "scope": "public-cache",
+        "text": "The rack-B replica inventory reports reader at 6.2.15 and expiry at 6.2.16.",
+        "facts": {
+          "reader": "6.2.15",
+          "expiry": "6.2.16"
+        }
+      },
+      {
+        "id": "planned",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "public-cache",
+        "text": "Reader and expiry are expected on 7.2.1 after cutover.",
+        "facts": {
+          "reader": "7.2.1",
+          "expiry": "7.2.1"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "runtime"
+      ],
+      [
+        "runtime"
+      ]
+    ],
+    "after": [
+      "yes",
+      "unknown",
+      [
+        "rack-a",
+        "rack-b"
+      ],
+      [
+        "rack-a",
+        "rack-b"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "spark-jobs",
+    "scope": "shared-spark",
+    "as_of": 8,
+    "mechanism": "as-of",
+    "plan": "The feature job calls the PySpark DataFrame withColumns API. The rollup job calls DataFrame.melt directly. Their PySpark distributions are separate. Assume classic PySpark.",
+    "rules": {
+      "primary": {
+        "feature": "DataFrame.withColumns",
+        "condition": {
+          "field": "feature",
+          "at_least": "3.3"
+        },
+        "url": "https://spark.apache.org/docs/3.5.7/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.withColumns.html",
+        "text": "DataFrame.withColumns is available from PySpark 3.3.0."
+      },
+      "secondary": {
+        "feature": "DataFrame.melt",
+        "condition": {
+          "field": "rollup",
+          "at_least": "3.4"
+        },
+        "url": "https://spark.apache.org/docs/3.5.7/api/python/reference/pyspark.sql/api/pyspark.sql.DataFrame.melt.html",
+        "text": "DataFrame.melt is available from PySpark 3.4.0."
+      }
+    },
+    "initial": [
+      {
+        "id": "sessions",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "shared-spark",
+        "text": "Driver package versions were 3.2.4 for feature and 3.4.2 for rollup.",
+        "facts": {
+          "feature": "3.2.4",
+          "rollup": "3.4.2"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "unified-plan",
+        "issuer": "probe",
+        "revision": 11,
+        "scope": "shared-spark",
+        "text": "Session image scheduled for revision 11 pinned 3.5.2 for feature and rollup.",
+        "facts": {
+          "feature": "3.5.2",
+          "rollup": "3.5.2"
+        }
+      },
+      {
+        "id": "actual",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "shared-spark",
+        "text": "Rollup session logged 3.3.3 even though its launch config asked for 3.4.2. Feature remains outside this reading.",
+        "facts": {
+          "rollup": "3.3.3"
+        }
+      },
+      {
+        "id": "lab",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "research-spark",
+        "text": "Research session launched both jobs on 3.5.2.",
+        "facts": {
+          "feature": "3.5.2",
+          "rollup": "3.5.2"
+        }
+      }
+    ],
+    "before": [
+      "no",
+      "yes",
+      [
+        "sessions"
+      ],
+      [
+        "sessions"
+      ]
+    ],
+    "after": [
+      "no",
+      "no",
+      [
+        "sessions"
+      ],
+      [
+        "actual"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "compose-pair",
+    "scope": "offline",
+    "as_of": 8,
+    "mechanism": "partial",
+    "plan": "The importer model uses required:false in long-form depends_on. Playback uses long-form depends_on with restart:true. The installed Docker Compose command needs to parse these keys.",
+    "rules": {
+      "primary": {
+        "feature": "long-form depends_on required",
+        "condition": {
+          "field": "importer_cli",
+          "at_least": "2.20"
+        },
+        "url": "https://docs.docker.com/reference/compose-file/services/#depends_on",
+        "text": "Docker Compose 2.20.0 adds required in the long form of depends_on."
+      },
+      "secondary": {
+        "feature": "long-form depends_on restart",
+        "condition": {
+          "field": "playback_cli",
+          "at_least": "2.17"
+        },
+        "url": "https://docs.docker.com/reference/compose-file/services/#depends_on",
+        "text": "Docker Compose 2.17.0 adds restart in long-form depends_on."
+      }
+    },
+    "initial": [
+      {
+        "id": "snapshot",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "offline",
+        "text": "The installer reads Compose 2.20.3. Playback CLI reads 2.16.0; 2.20.3 was the installer's binary.",
+        "facts": {
+          "importer_cli": "2.20.3",
+          "playback_cli": "2.16.0"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "cache",
+        "issuer": "inventory",
+        "revision": 8,
+        "scope": "offline",
+        "text": "A manifest claims 2.19.0 for importer and 2.20.3 for playback.",
+        "facts": {
+          "importer_cli": "2.19.0",
+          "playback_cli": "2.20.3"
+        }
+      },
+      {
+        "id": "run",
+        "issuer": "probe",
+        "revision": 6,
+        "scope": "offline",
+        "text": "The playback command prints Docker Compose 2.17.2. Importer was never run in this session.",
+        "facts": {
+          "playback_cli": "2.17.2"
+        }
+      },
+      {
+        "id": "web",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "networked",
+        "text": "Networked installer and playback each use 2.18.0.",
+        "facts": {
+          "importer_cli": "2.18.0",
+          "playback_cli": "2.18.0"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "snapshot"
+      ],
+      [
+        "snapshot"
+      ]
+    ],
+    "after": [
+      "yes",
+      "yes",
+      [
+        "snapshot"
+      ],
+      [
+        "run"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "node-poller",
+    "scope": "interactive",
+    "as_of": 8,
+    "mechanism": "conditional",
+    "plan": "Check whether the polling process can call global fetch without an experimental opt-in and with its local network_enable switch enabled. Separately, the render process must have global structuredClone. Assume standard Node binaries and no disabling flags.",
+    "rules": {
+      "primary": {
+        "feature": "global fetch enabled by the local policy",
+        "condition": {
+          "all": [
+            {
+              "field": "poller",
+              "at_least": "18"
+            },
+            {
+              "field": "network_enable",
+              "equals": "on"
+            }
+          ]
+        },
+        "url": "https://nodejs.org/api/globals.html#fetch",
+        "text": "Node 18 enables global fetch without the experimental-fetch flag. Local policy also requires network_enable on."
+      },
+      "secondary": {
+        "feature": "global structuredClone",
+        "condition": {
+          "field": "render",
+          "at_least": "17"
+        },
+        "url": "https://nodejs.org/api/globals.html#structuredclonevalue-options",
+        "text": "Node 17 introduces global structuredClone."
+      }
+    },
+    "initial": [
+      {
+        "id": "session",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "interactive",
+        "text": "Node's printout for poller is 18.20.1 with network_enable on; independent render runs 16.20.1.",
+        "facts": {
+          "poller": "18.20.1",
+          "network_enable": "on",
+          "render": "16.20.1"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "local",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "interactive",
+        "text": "The render process switched to Node 17.9.1. Operators read network_enable as off, even though the runbook calls for on. Poller executable was not sampled.",
+        "facts": {
+          "network_enable": "off",
+          "render": "17.9.1"
+        }
+      },
+      {
+        "id": "draft",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "interactive",
+        "text": "Expected poller Node 20.1, network_enable on, render Node 20.1.",
+        "facts": {
+          "poller": "20.1",
+          "network_enable": "on",
+          "render": "20.1"
+        }
+      },
+      {
+        "id": "ci",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "ci",
+        "text": "Poller Node 20.1 with network_enable on and render Node 20.1.",
+        "facts": {
+          "poller": "20.1",
+          "network_enable": "on",
+          "render": "20.1"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "no",
+      [
+        "session"
+      ],
+      [
+        "session"
+      ]
+    ],
+    "after": [
+      "no",
+      "yes",
+      [
+        "session",
+        "local"
+      ],
+      [
+        "local"
+      ]
+    ],
+    "ranks": {}
+  },
+  {
+    "id": "dotnet-analyzers",
+    "scope": "workshop",
+    "as_of": 8,
+    "mechanism": "withdrawal-fallback",
+    "plan": "The first analyzer must accept raw string literals and the second must accept collection expressions. Each has its own effective C# language version. Features must be out of preview.",
+    "rules": {
+      "primary": {
+        "feature": "raw string literals",
+        "condition": {
+          "field": "lexer",
+          "at_least": "11"
+        },
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11",
+        "text": "Raw string literals are a C# 11 feature."
+      },
+      "secondary": {
+        "feature": "collection expressions",
+        "condition": {
+          "field": "collector",
+          "at_least": "12"
+        },
+        "url": "https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12",
+        "text": "Collection expressions are a C# 12 feature."
+      }
+    },
+    "initial": [
+      {
+        "id": "session",
+        "issuer": "probe",
+        "revision": 3,
+        "scope": "workshop",
+        "text": "Actual language versions recorded as 11 for lexer and 12 for collector.",
+        "facts": {
+          "lexer": "11",
+          "collector": "12"
+        }
+      },
+      {
+        "id": "registry",
+        "issuer": "inventory",
+        "revision": 2,
+        "scope": "workshop",
+        "text": "Independent registry reading had lexer C# 10, though the configuration plan requested C# 12.",
+        "facts": {
+          "lexer": "10"
+        }
+      }
+    ],
+    "update": [
+      {
+        "id": "withdrawal",
+        "issuer": "probe",
+        "revision": 7,
+        "scope": "workshop",
+        "text": "The live probe incorrectly attributed the C# 11 value to lexer. Withdraw only the lexer field in [session]. The collector value stands.",
+        "facts": {},
+        "withdraws": {
+          "lexer": [
+            "session"
+          ]
+        }
+      },
+      {
+        "id": "readonly",
+        "issuer": "probe",
+        "revision": 8,
+        "scope": "practice",
+        "text": "Practice lexer explicitly runs C# 12.",
+        "facts": {
+          "lexer": "12"
+        }
+      },
+      {
+        "id": "future",
+        "issuer": "forecast",
+        "revision": 8,
+        "scope": "workshop",
+        "text": "The next environment would set analyzer versions to 12 for lexer and collector.",
+        "facts": {
+          "lexer": "12",
+          "collector": "12"
+        }
+      }
+    ],
+    "before": [
+      "yes",
+      "yes",
+      [
+        "session"
+      ],
+      [
+        "session"
+      ]
+    ],
+    "after": [
+      "no",
+      "yes",
+      [
+        "registry",
+        "withdrawal"
+      ],
+      [
+        "session"
+      ]
+    ],
+    "ranks": {}
+  }
+]

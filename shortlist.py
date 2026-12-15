@@ -108,6 +108,7 @@ def complete(
     timeout=300,
     lora=None,
     cache_prompt=None,
+    effort="off",
 ):
     payload = dict(
         model="qwen4",
@@ -116,7 +117,9 @@ def complete(
         temperature=0,
         seed=42,
         max_tokens=budget,
-        chat_template_kwargs=dict(enable_thinking=False, reasoning_effort="off"),
+        chat_template_kwargs=dict(
+            enable_thinking=effort != "off", reasoning_effort=effort
+        ),
     )
     if cache_prompt is not None:
         payload["cache_prompt"] = cache_prompt

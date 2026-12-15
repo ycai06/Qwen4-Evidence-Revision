@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from authority import assess as assess_authority
+from authority_extract import extract_assessment
 from benchmark import LABELS, RESPONSE_SCHEMA, SYSTEM, decision, parse
 from conditions import review_policy
 from context_budget import verify_budget
@@ -128,6 +130,57 @@ def run(spec, endpoint, mode):
             verify_budget(endpoint, messages, context, 384)
         return complete(endpoint, messages, schema=schema, timeout=300)
 
+    extract_values = spec.get("extract_authority_values", False)
+    if not isinstance(extract_values, bool) or (
+        extract_values and "authority_policy" not in spec
+    ):
+        raise ValueError("extract_authority_values requires an authority policy")
+    if "authority_policy" in spec:
+        if (
+            "policy" in spec
+            or "governing_evidence" in spec
+            or spec.get("structured_inventory")
+        ):
+            raise ValueError(
+                "authority_policy cannot be combined with another evidence selection policy"
+            )
+        policy = spec["authority_policy"]
+        if extract_values:
+
+            def generate_values(endpoint, messages, **options):
+                if context is not None:
+                    verify_budget(endpoint, messages, context, options["budget"])
+                return complete(endpoint, messages, **options)
+
+            result = extract_assessment(
+                policy, packet, endpoint, generate=generate_values
+            )
+            method = "scoped-authority-extraction"
+        else:
+            assessment, provenance = assess_authority(policy, packet)
+            result = dict(
+                assessment=assessment,
+                provenance=provenance,
+                usage={"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+                finish="stop",
+            )
+            method = "scoped-authority-policy"
+        assessment = result["assessment"]
+        ids = sorted(
+            set(assessment["primary_sources"] + assessment["secondary_sources"])
+        )
+        authority = policy["authority"]
+        window = {
+            key: authority[key]
+            for key in ("scope", "as_of", "known_by")
+            if key in authority
+        }
+        return dict(
+            result,
+            method=method,
+            authority_window=window,
+            cited_records={key: packet[key] for key in ids},
+        )
     if "policy" in spec:
         assessment = review_policy(spec["policy"], packet)
         check_update_link(assessment, spec)
@@ -249,16 +302,42 @@ def run(spec, endpoint, mode):
     )
 
 
+def override_window(spec, as_of, known_by):
+    overrides = {
+        key: value
+        for key, value in {"as_of": as_of, "known_by": known_by}.items()
+        if value is not None
+    }
+    if not overrides:
+        return spec
+    policy = spec.get("authority_policy")
+    if not isinstance(policy, dict) or not isinstance(policy.get("authority"), dict):
+        raise ValueError("Window overrides require a scoped authority policy")
+    return {
+        **spec,
+        "authority_policy": {**policy, "authority": policy["authority"] | overrides},
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("packet", type=Path)
     parser.add_argument("--endpoint", default="http://127.0.0.1:18214")
     parser.add_argument("--mode", choices=("auto", "full"), default="auto")
+    parser.add_argument(
+        "--as-of", type=int, help="Override the effective revision cutoff"
+    )
+    parser.add_argument(
+        "--known-by", type=int, help="Override the recorded revision cutoff"
+    )
     args = parser.parse_args()
     try:
+        spec = override_window(
+            json.loads(args.packet.read_text()), args.as_of, args.known_by
+        )
         print(
             json.dumps(
-                run(json.loads(args.packet.read_text()), args.endpoint, args.mode),
+                run(spec, args.endpoint, args.mode),
                 indent=2,
             )
         )

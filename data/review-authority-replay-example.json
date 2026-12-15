@@ -1,0 +1,97 @@
+{
+  "initial": "The build uses the installed compiler language level with preview disabled. Assess sealed interfaces for the journal library and finalized virtual threads for the settlement job.\n[ref-326] Primary checks sealed interfaces. Sealed classes and interfaces became permanent in Java 17.\n[ref-243] Secondary checks virtual threads. Virtual threads are a final feature in JDK 21.\n[ref-497] Issuer probe, scope payments, effective revision 3, recorded at revision 3. Reported fields: journal, settlement. Withdrawals: none. The journal target is Java 16 and the settlement job runs on Java 21.\nAssess both capabilities from this packet.",
+  "update": "New records are listed below in display order.\n[ref-665] Issuer probe, scope payments, effective revision 10, recorded at revision 8. Reported fields: journal, settlement. Withdrawals: none. Effective revision 10: journal target becomes Java 22 and settlement JDK becomes 22.\n[ref-974] Issuer probe, scope payments, effective revision 3, recorded at revision 7. Reported fields: settlement. Withdrawals: settlement from ref-497. The recorder later corrected the settlement JDK at effective revision 3 to 17 and withdrew that field in [ref-497]. Journal target was not touched.\n[ref-549] Issuer forecast, scope payments, effective revision 8, recorded at revision 8. Reported fields: journal, settlement. Withdrawals: none. A support slide says both jobs will use Java 21.\nReassess both capabilities through the specified revision.",
+  "authority_policy": {
+    "rules": {
+      "primary": {
+        "condition": {
+          "field": "journal",
+          "at_least": "17"
+        },
+        "sources": [
+          "ref-326"
+        ]
+      },
+      "secondary": {
+        "condition": {
+          "field": "settlement",
+          "at_least": "21"
+        },
+        "sources": [
+          "ref-243"
+        ]
+      }
+    },
+    "authority": {
+      "scope": "payments",
+      "as_of": 8,
+      "ranks": {
+        "journal": {
+          "probe": 3,
+          "east": 3,
+          "west": 3,
+          "inventory": 1,
+          "registry": 1
+        },
+        "settlement": {
+          "probe": 3,
+          "east": 3,
+          "west": 3,
+          "inventory": 1,
+          "registry": 1
+        }
+      },
+      "known_by": 5,
+      "records": [
+        {
+          "id": "ref-497",
+          "issuer": "probe",
+          "revision": 3,
+          "scope": "payments",
+          "facts": {
+            "journal": "16",
+            "settlement": "21"
+          },
+          "observed_revision": 3
+        },
+        {
+          "id": "ref-665",
+          "issuer": "probe",
+          "revision": 10,
+          "scope": "payments",
+          "facts": {
+            "journal": "22",
+            "settlement": "22"
+          },
+          "observed_revision": 8
+        },
+        {
+          "id": "ref-974",
+          "issuer": "probe",
+          "revision": 3,
+          "scope": "payments",
+          "facts": {
+            "settlement": "17"
+          },
+          "observed_revision": 7,
+          "withdraws": {
+            "settlement": [
+              "ref-497"
+            ]
+          }
+        },
+        {
+          "id": "ref-549",
+          "issuer": "forecast",
+          "revision": 8,
+          "scope": "payments",
+          "facts": {
+            "journal": "21",
+            "settlement": "21"
+          },
+          "observed_revision": 8
+        }
+      ]
+    }
+  }
+}

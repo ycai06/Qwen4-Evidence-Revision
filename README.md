@@ -2,7 +2,19 @@
 
 Can a targeted Qwen4-35B-A3B LoRA update a deployment decision when the controlling evidence changes and preserve conclusions about unaffected components? The study compares stock generation, a checklist prompt, a fresh-context baseline, evidence shortlisting, and LoRA.
 
-[Study findings](docs/findings.md) · [Protocol](docs/protocol.md) · [Adapter card](docs/model-card.md)
+[First study](docs/findings.md) · [Evidence authority protocol](docs/authority-protocol.md) · [Adapter card](docs/model-card.md)
+
+## Review scoped evidence
+
+For known release predicates and trusted deployment attestations, the review command resolves scope, revision cutoff, issuer rank, and field-specific withdrawals before it evaluates either capability.
+
+```sh
+python3 review.py data/review-authority-example.json
+python3 review.py data/review-authority-extraction-example.json
+python3 review.py data/review-authority-replay-example.json --known-by 5
+```
+
+The first command runs offline with caller-supplied values. The second uses the local Qwen server to select quoted values from governing records. It returns each selected character span, the record provenance for both capabilities, and any unresolved fields. Set `known_by` and give every attestation an `observed_revision` to replay what could have been known at an earlier point while holding the effective cutoff fixed. See the [authority protocol](docs/authority-protocol.md) for the complete input contract and comparison cohorts.
 
 ## Reproduce the benchmark
 
@@ -69,7 +81,7 @@ The format-only training control uses (the same LoRA targets, answer strings, tr
 
 `prior_ablation.py` replays matched cases using either the original assistant conclusion or a neutral assistant acknowledgment. This changes the explicit previous answer. It does not test hidden reasoning traces.
 
-The scheduled window ends **December 13, 2026 at 6:10 PM Pacific**. A workstation timer refreshes the report and releases the dedicated inference process at the end. The cloud worker is supervised separately and has a spending watchdog.
+The first study window ended December 13, 2026 at 6:10 PM Pacific. The compute record includes the original cloud run and its settled charge.
 
 A scope-diverse follow-up uses `--scope-diversity --scope-eval --scope-reference path/to/first/adapter_model.safetensors` with `train.py`. The new split permits revisions to either component, both, or neither. See the [study protocol](docs/protocol.md) for the comparison and its limitations.
 
