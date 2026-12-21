@@ -109,4 +109,4 @@ To use the local launcher on another Linux workstation, set `QWEN4_STUDY_SERVER`
 
 ## License
 
-MIT for the code in this repository, see [LICENSE](LICENSE). The LoRA adapters are trained on `Qwen/Qwen4-35B-A3B` (Apache-2.0); see [licenses/](licenses/README.md) for the base-model notice.
+The code in this repository and the three LoRA adapters in `runs/cloud-01/` (original revision, format-only control and scope-diverse) are licensed under [MIT](LICENSE). The adapters are separately distributed low-rank updates; the `Qwen/Qwen4-35B-A3B` base weights are not included and remain under Apache-2.0, see [licenses/](licenses/README.md) for the attribution notice.
