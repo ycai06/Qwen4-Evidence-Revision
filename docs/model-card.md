@@ -7,7 +7,7 @@ The follow-up adapter is a rank-8 LoRA for the Qwen4-35B-A3B checkpoint at revis
 - [Exact experiment settings and limitations](protocol.md)
 - [Evaluation report](../runs/report.md)
 
-The original revision, format-only control, and scope-diverse adapters use the same Apache-2.0 base checkpoint. The upstream license credits Copyright 2026 Alibaba Cloud. [Base-model attribution and pinned source](../licenses/README.md) · [Upstream license copy](../licenses/Qwen4-35B-A3B.txt)
+The original revision, format-only control, and scope-diverse adapters use the same Apache-2.0 base checkpoint. The adapters themselves are released under the repository's [MIT license](../LICENSE). The upstream license credits Copyright 2026 Alibaba Cloud. [Base-model attribution and pinned source](../licenses/README.md) · [Upstream license copy](../licenses/Qwen4-35B-A3B.txt)
 
 When testing in BF16, the adapter got 72/72 supported decisions on the original generated test, 48/48 on the new generated multi-component test, and 6/8 on the hand-written audit. Under an alternate response contract, it got 34/36 generated decisions and 5/8 audit decisions. The first LoRA scored 36/48 on the new multi-component test and 7/8 on the audit under the alternate contract. Thus the follow-up adapter improved the generated update-scope task, with a trade-off on this small schema-transfer audit.
 

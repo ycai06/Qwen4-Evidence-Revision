@@ -106,3 +106,7 @@ For an explicit rule such as “Rust 1.88 or later **and** edition 2024,” the 
 A review packet can set `context_tokens` to the configured llama-server limit. The tool measures the rendered tokens and reserves space for the response before inference. For oversized requests, supply the governing evidence explicitly or raise the context limit. The tool does not truncate documents silently.
 
 To use the local launcher on another Linux workstation, set `QWEN4_STUDY_SERVER` to the compatible llama-server executable and `QWEN4_STUDY_WEIGHTS` to the first shard of the Qwen4 GGUF. Set `QWEN4_STUDY_CUDA_LIBRARY` if that binary requires a separate CUDA library directory.
+
+## License
+
+The code in this repository and the three LoRA adapters in `runs/cloud-01/` (original revision, format-only control and scope-diverse) are licensed under [MIT](LICENSE). The adapters are separately distributed low-rank updates; the `Qwen/Qwen4-35B-A3B` base weights are not included and remain under Apache-2.0, see [licenses/](licenses/README.md) for the attribution notice.
